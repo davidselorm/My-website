@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Walker Academy - Admission</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <!-- AOS animation CSS -->
+<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+<body>
+
+  <header class="header">
+    <section class="hero">
+  <h1>Welcome to Walker Academy</h1>
+  <p>Excellence in education and character</p>
+  <a href="#admissionForm" class="btn">Apply Now</a>
+</section>
+
+    <h1>Walker Academy</h1>
+    <p>Empowering the Future, One Student at a Time</p>
+  </header>
+
+  <section class="about">
+    <h2>About Walker Academy</h2>
+    <p>Walker Academy is a premier institution committed to academic excellence, character development, and future readiness. Our goal is to nurture students into leaders, thinkers, and responsible global citizens.</p>
+  </section>
+
+  <section class="admission-form">
+    <h2>Admission Form</h2>
+    <form id="admissionForm">
+      <input type="text" placeholder="Full Name" name="name" required />
+      <input type="email" placeholder="Email Address" name="email" required />
+      <input type="tel" placeholder="Phone Number" name="phone" required />
+      <input type="text" placeholder="Parent/Guardian Name" name="guardian" required />
+      <select name="grade" required>
+        <option value="">Select Grade</option>
+        <option value="grade-1">Grade 1</option>
+        <option value="grade-2">Grade 2</option>
+        <option value="grade-3">Grade 3</option>
+        <option value="grade-4">Grade 4</option>
+        <option value="grade-5">Grade 5</option>
+      </select>
+      <textarea placeholder="Why do you want to join Walker Academy?" name="message" rows="4" required></textarea>
+      <button type="submit">Submit Application</button>
+    </form>
+    <p id="formStatus" class="status"></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Walker Academy. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
