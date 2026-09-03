@@ -1,51 +1,69 @@
-# AdmissionHub & School Management System (SMS)
+# EduSuite SMS | Cloud School Management Operating System
 
-A unified educational operating ecosystem combining a **Universal Admissions Portal** (the "Common Application" for K–12 and preparatory institutions) with a full-featured, multi-tenant **School Management System (SMS / SIS)**.
+A dedicated, multi-tenant cloud **School Management System (SMS / SIS)** engineered for independent day schools, preparatory academies, and K–12 networks.
 
-Before an institution can use the SMS, schools must register their institution or sign in through the **School Gateway**. Newly registered schools are immediately published to the public directory for student discovery and universal applications!
+EduSuite SMS replaces paper archives, disparate spreadsheets, and disconnected tools with a single institutional platform covering student records, digital compliance document vaults, daily classroom attendance, digital gradebooks, seal-stamped academic report cards, tuition fee ledgers, and direct parent messaging.
 
-![AdmissionHub SMS Platform](https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80)
-
----
-
-## What's New: School Registration & Authentication Gateway
-
-### 1. Mandatory School Onboarding & Registration
-- Any new school administrator can register their institution via the **"Register Your School"** portal.
-- **Onboarding Wizard**:
-  - **Institutional Identity**: School Name, Category (College Prep, STEM, Arts, Boarding, Classical), Location, Grade Span, and Capacity.
-  - **Administrator Credentials**: Head of School/Dean Name, Official Email, Phone, and Password.
-- **Automatic Multi-Tenant Setup**:
-  - Automatically provisions an isolated operational tenant in the SMS.
-  - **Dynamic Public Directory Sync**: The newly registered school is instantly added to the public school directory and application forms so prospective families can find and apply to it immediately!
-  - Auto-logs in the administrator and launches their personalized console with an onboarding welcome banner.
-
-### 2. Gated Access & Multi-Role Gateway
-- Clicking **"Launch SMS Console"** or **"SMS Portal"** requires authentication.
-- **1-Click Quick Demo Sign-Ins**:
-  - Reviewers and evaluators can instantly test the system with 1-click presets:
-    - *Walker Academy (Administrator)*
-    - *Oakridge Prep (Dean)*
-    - *Science Faculty (Teacher)*
+![EduSuite SMS Platform](https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80)
 
 ---
 
-## Core System Modules
+## Key Enterprise Modules
 
-### Public Admissions Portal
-- **Universal Directory & Live Search**: Filter schools by division (Lower, Middle, Upper), STEM, Arts, or Boarding.
-- **Universal Standardized Application**: One form to apply to any partner school or enter custom institutions. Applications immediately feed into the institution's SMS queue.
-- **Live Status Tracker**: Real-time progress tracker using unique Application Reference IDs (`ADM-2025-XXXX`).
+### 1. B2B SaaS Product & Pricing Matrix
+- **SaaS Marketing Portal**: Product capabilities, enterprise compliance certifications (FERPA, COPPA, GDPR), and principal testimonials.
+- **Interactive SaaS Pricing Calculator**:
+  - Monthly vs. Annual toggle (Save 20%)
+  - **Starter Academy**: Up to 250 students (Free forever)
+  - **Growth Pro**: Up to 1,000 students, document vault, gradebook, and parent messenger (\$159/mo billed annually)
+  - **Enterprise Consortium**: Unlimited students, multi-campus, and custom branding (\$399/mo billed annually)
 
-### School Management System (SMS Console)
-- **Admissions-to-SIS Pipeline (The Bridge)**: Review public submissions, inspect family details, and click **"Approve & Enroll"** to automatically assign a Student ID (`STU-2025-XXXX`) and transfer the student into the active SIS directory.
-- **Executive Overview Dashboard**: Live KPIs (*Active Students*, *Pending Admissions*, *Daily Attendance %*, *Tuition Collected*), division charts, and live activity audit log.
-- **Student Information System (SIS Directory)**: Searchable and grade-filtered student records with GPAs, attendance, and guardian contacts. Direct *"Add New Student"* modal.
-- **Daily Classroom Attendance Taker**: Interactive 3-way toggle buttons (**Present [P]**, **Absent [A]**, **Excused [E]**) with live percentage calculation.
-- **Digital Gradebook**: Coursework and exam score inputs that automatically compute **Total %**, **Letter Grade (A+, A, B)**, and **GPA**.
-- **Tuition & Billing Module**: Student fee invoice table with status badges (`Paid`, `Pending`, `Overdue`) and 1-click payment recording with digital receipts.
-- **School Profile & Settings**: Manage institutional profile, motto, accreditation, and preview public directory listing.
-- **Student & Parent Portal**: Digital Student ID card with crest and barcode, GPA summary, attendance rate, and class schedule.
+### 2. Digital Document Verification Vault
+- Compliance tracking for enrolled student records:
+  - *Academic Transcripts*
+  - *Immunization & Health Forms*
+  - *Birth Certificates / Proof of Age*
+  - *Guardian Identification*
+- Administrative inspection with 1-click **"Mark All as Verified"** compliance validation.
+
+### 3. Parent–School Communications & Messaging Center
+- **Campus Announcement Broadcasts**: Dispatch school-wide bulletins with targeted audience selectors (All Parents & Faculty, Upper School, Grade 9 Parents).
+- **Direct Parent–Faculty Messenger**: Real-time two-way direct chat interface between teachers/administrators and guardians.
+
+### 4. Official Seal-Stamped Report Card Generator
+- Generates a collegiate, print-ready academic transcript and report card:
+  - Formal institutional crest, student particulars, and term attendance
+  - Course-by-course breakdown with Coursework (40%) and Exam (60%) weightings
+  - Cumulative GPA calculation (e.g. 3.88 / 4.00)
+  - Official embossed seal badge, headmaster remarks, and signature lines
+
+### 5. Browser CSV Data Export Engine
+- 1-click browser download of clean, compliant `.csv` spreadsheets:
+  - **Student Roster Export**: `students_roster_2025.csv`
+  - **Daily Attendance Export**: `daily_attendance_report.csv`
+  - **Tuition Financial Ledger Export**: `tuition_financial_ledger.csv`
+
+### 6. Classroom Attendance & Digital Gradebook
+- Fast 3-way daily attendance taker (**Present [P]**, **Absent [A]**, **Excused [E]**) with live campus rate calculations.
+- Weighted gradebook with dynamic percentage, letter grade, and grade point calculation.
+
+### 7. SaaS Subscription & License Management
+- Live student license utilization meter (e.g. 842 / 1,000 seats utilized).
+- Payment method previews and billing renewal tracking.
+
+---
+
+## Project Structure
+
+```text
+website.admission/
+├── index.html              # Dedicated SaaS Product Landing Page + Full SMS Console
+├── css/
+│   └── styles.css          # Design system, SaaS pricing matrix, report cards, chat & modals
+├── js/
+│   └── script.js           # Multi-tenant state, CSV export engine, document vault & messaging
+└── README.md               # Documentation & setup guide
+```
 
 ---
 
@@ -55,19 +73,19 @@ Before an institution can use the SMS, schools must register their institution o
 # Using Python
 python -m http.server 8000
 ```
-Then open [http://localhost:8000](http://localhost:8000) in your browser.
+Then visit [http://localhost:8000](http://localhost:8000) in your web browser.
 
 ---
 
 ## Deploying to GitHub Pages
 
-1. Navigate to your GitHub repository: `https://github.com/davidselorm/website.admission`.
+1. Navigate to your repository settings on GitHub: `https://github.com/davidselorm/website.admission`.
 2. Go to **Settings** &rarr; **Pages**.
-3. Under **Build and deployment**, set **Source** to `Deploy from a branch`, choose branch `main` and folder `/(root)`.
-4. Click **Save**. The website will be live at:
+3. Under **Build and deployment**, set **Source** to `Deploy from a branch`, select branch `main` and folder `/(root)`.
+4. Click **Save**. Your site is hosted live at:
    `https://davidselorm.github.io/website.admission/`
 
 ---
 
 ## License
-&copy; 2025 AdmissionHub &amp; SMS Network. All rights reserved.
+&copy; 2025 EduSuite SMS Network. All rights reserved.
