@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AdmissionHub | Universal School Admissions Platform</title>
-  <meta name="description" content="Discover premier independent, private, and preparatory schools nationwide. Submit a single universal application to multiple institutions and track your admissions status in one place." />
+  <title>AdmissionHub &amp; SMS | Universal Admissions &amp; School Management System</title>
+  <meta name="description" content="Unified Universal School Admissions and comprehensive School Management System (SMS/SIS). Connect prospective admissions directly to daily school operations, SIS records, attendance, gradebooks, and tuition billing." />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,714 +19,1322 @@
 </head>
 <body>
 
-  <!-- Top Announcement Bar -->
-  <aside class="top-bar">
-    <div class="container top-bar-content">
-      <div class="top-bar-left">
-        <span><i class="fa-solid fa-graduation-cap"></i> <strong>Universal Admissions Network</strong> &bull; Fall 2025–2026 Cycle</span>
-        <span class="divider">|</span>
-        <span><i class="fa-solid fa-school"></i> 500+ Partner Schools Nationwide</span>
-      </div>
-      <div class="top-bar-right">
-        <a href="#track"><i class="fa-solid fa-magnifying-glass"></i> Track Application</a>
-        <span class="divider">|</span>
-        <a href="#" id="openSchoolPartnerModalTop"><i class="fa-solid fa-building-columns"></i> List Your School</a>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Navigation Bar -->
-  <nav class="navbar" id="navbar">
-    <div class="container nav-container">
-      <a href="#hero" class="brand-logo" aria-label="AdmissionHub Homepage">
-        <div class="crest-icon">
-          <i class="fa-solid fa-landmark"></i>
+  <!-- ==========================================================================
+       PUBLIC ADMISSIONS & SCHOOL EXPLORER PORTAL
+       ========================================================================== -->
+  <div id="publicPortal">
+    <!-- Top Announcement Bar -->
+    <aside class="top-bar">
+      <div class="container top-bar-content">
+        <div class="top-bar-left">
+          <span><i class="fa-solid fa-graduation-cap"></i> <strong>Universal Admissions Network</strong> &bull; Fall 2025–2026 Cycle</span>
+          <span class="divider">|</span>
+          <span><i class="fa-solid fa-school"></i> 500+ Partner Schools Nationwide</span>
         </div>
-        <div class="brand-text">
-          <span class="brand-title">ADMISSION<span class="text-gold">HUB</span></span>
-          <span class="brand-subtitle">THE UNIVERSAL SCHOOL ADMISSIONS PLATFORM</span>
-        </div>
-      </a>
-
-      <!-- Desktop Nav Menu -->
-      <ul class="nav-menu" id="navMenu">
-        <li><a href="#schools" class="nav-link">Explore Schools</a></li>
-        <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
-        <li><a href="#apply" class="nav-link">Universal Application</a></li>
-        <li><a href="#track" class="nav-link">Track Status</a></li>
-        <li><a href="#for-schools" class="nav-link">For Schools</a></li>
-        <li><a href="#faq" class="nav-link">FAQ</a></li>
-        <li><a href="#apply" class="nav-cta-btn"><i class="fa-solid fa-paper-plane"></i> Apply Now</a></li>
-      </ul>
-
-      <!-- Mobile Toggle -->
-      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Hero Section -->
-  <header class="hero" id="hero">
-    <div class="hero-overlay"></div>
-    <div class="container hero-container">
-      <div class="hero-content">
-        <div class="hero-badge">
-          <i class="fa-solid fa-globe"></i> The Common Admissions Platform for K–12 & Preparatory Schools
-        </div>
-        <h1 class="hero-title">
-          One Application. <br>
-          <span class="hero-gold-text">Countless Leading Schools.</span>
-        </h1>
-        <p class="hero-description">
-          Simplify your family's educational journey. Discover accredited private, preparatory, and international schools across the country. Complete one unified student profile, apply to multiple institutions, and manage all your admission decisions in one central portal.
-        </p>
-
-        <!-- Hero Quick Search -->
-        <div class="hero-search-box">
-          <div class="search-input-wrap">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="heroSearchInput" placeholder="Search by school name, city, or curriculum (e.g. STEM, IB, Walker Academy)..." />
-          </div>
-          <button type="button" id="heroSearchBtn" class="btn btn-gold">
-            Find Schools
+        <div class="top-bar-right">
+          <button type="button" class="top-sms-btn" id="launchSmsTopBtn">
+            <i class="fa-solid fa-gauge-high"></i> Launch SMS Management Console
+            <span class="live-dot"></span>
           </button>
-        </div>
-
-        <div class="hero-actions">
-          <a href="#apply" class="btn btn-primary btn-lg">
-            <i class="fa-solid fa-pen-to-square"></i> Begin Universal Application
-          </a>
-          <a href="#schools" class="btn btn-secondary btn-lg">
-            <i class="fa-solid fa-compass"></i> Browse All Schools
-          </a>
+          <span class="divider">|</span>
+          <a href="#track"><i class="fa-solid fa-magnifying-glass"></i> Track Status</a>
+          <span class="divider">|</span>
+          <a href="#" id="openSchoolPartnerModalTop"><i class="fa-solid fa-building-columns"></i> List Your School</a>
         </div>
       </div>
-    </div>
+    </aside>
 
-    <!-- Quick Stats Ribbon -->
-    <div class="stats-ribbon">
-      <div class="container stats-grid">
-        <div class="stat-card">
-          <span class="stat-number">520+</span>
-          <span class="stat-label">Accredited Partner Schools</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-number">48,000+</span>
-          <span class="stat-label">Students Placed Annually</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-number">1 Simple Form</span>
-          <span class="stat-label">Unified Application System</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-number">$45M+</span>
-          <span class="stat-label">Financial Aid Facilitated</span>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- How It Works Section -->
-  <section class="section how-section" id="how-it-works">
-    <div class="container">
-      <div class="section-header text-center">
-        <span class="section-tag">SIMPLIFIED ADMISSIONS</span>
-        <h2 class="section-title">How the Universal Admissions Platform Works</h2>
-        <p class="section-subtitle">No more filling out dozens of separate forms. We connect parents and students to top schools with one seamless, transparent workflow.</p>
-      </div>
-
-      <div class="steps-timeline">
-        <div class="step-item">
-          <div class="step-counter">1</div>
-          <div class="step-content">
-            <h4>Explore & Compare</h4>
-            <p>Browse our curated directory of premier schools. Filter by grade level, location, specialized curricula (STEM, Arts, IB), and tuition aid.</p>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+      <div class="container nav-container">
+        <a href="#hero" class="brand-logo" aria-label="AdmissionHub Homepage">
+          <div class="crest-icon">
+            <i class="fa-solid fa-landmark"></i>
           </div>
-        </div>
-
-        <div class="step-item">
-          <div class="step-counter">2</div>
-          <div class="step-content">
-            <h4>Build Unified Profile</h4>
-            <p>Complete your standardized applicant profile once with student records, guardian information, and personal statement.</p>
+          <div class="brand-text">
+            <span class="brand-title">ADMISSION<span class="text-gold">HUB</span></span>
+            <span class="brand-subtitle">UNIVERSAL ADMISSIONS &amp; SCHOOL ERP</span>
           </div>
-        </div>
+        </a>
 
-        <div class="step-item">
-          <div class="step-counter">3</div>
-          <div class="step-content">
-            <h4>Select Schools & Submit</h4>
-            <p>Choose one or multiple institutions from our network or specify your target school, then submit with a single click.</p>
+        <!-- Desktop Nav Menu -->
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#schools" class="nav-link">Explore Schools</a></li>
+          <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="#apply" class="nav-link">Universal Application</a></li>
+          <li><a href="#track" class="nav-link">Track Status</a></li>
+          <li><a href="#for-schools" class="nav-link">For Schools</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+          <li>
+            <button type="button" class="nav-sms-badge-btn" id="launchSmsNavBtn">
+              <i class="fa-solid fa-chalkboard-user"></i> SMS Portal
+            </button>
+          </li>
+          <li><a href="#apply" class="nav-cta-btn"><i class="fa-solid fa-paper-plane"></i> Apply Now</a></li>
+        </ul>
+
+        <!-- Mobile Toggle -->
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="hero">
+      <div class="hero-overlay"></div>
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <i class="fa-solid fa-layer-group"></i> Unified Admissions + Comprehensive School Management (SMS)
           </div>
-        </div>
+          <h1 class="hero-title">
+            One Application. <br>
+            <span class="hero-gold-text">Complete School Operations.</span>
+          </h1>
+          <p class="hero-description">
+            Discover premier independent and preparatory schools nationwide. Apply through our unified portal, and empower school administrators, teachers, and parents with a complete School Information System (SIS), attendance tracking, gradebooks, and tuition billing.
+          </p>
 
-        <div class="step-item">
-          <div class="step-counter">4</div>
-          <div class="step-content">
-            <h4>Track Every Decision</h4>
-            <p>Use your unique Application Reference ID to monitor review milestones, interview schedules, and admission offers in real time.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- School Directory & Explorer Section -->
-  <section class="section schools-section" id="schools">
-    <div class="container">
-      <div class="section-header text-center">
-        <span class="section-tag">INSTITUTION DIRECTORY</span>
-        <h2 class="section-title">Discover Accredited Partner Schools</h2>
-        <p class="section-subtitle">Find the ideal learning environment for your child across leading day, boarding, STEM, and preparatory academies.</p>
-      </div>
-
-      <!-- Search & Filters -->
-      <div class="directory-controls">
-        <div class="search-bar-wrapper">
-          <i class="fa-solid fa-search"></i>
-          <input type="text" id="schoolSearch" placeholder="Search schools by name, city, state, or focus..." />
-          <button type="button" id="clearSearchBtn" class="clear-btn" title="Clear search">&times;</button>
-        </div>
-
-        <div class="filter-pills" id="filterPills">
-          <button type="button" class="filter-pill active" data-filter="all">All Schools</button>
-          <button type="button" class="filter-pill" data-filter="lower">Lower School (K–5)</button>
-          <button type="button" class="filter-pill" data-filter="middle">Middle School (6–8)</button>
-          <button type="button" class="filter-pill" data-filter="upper">Upper School (9–12)</button>
-          <button type="button" class="filter-pill" data-filter="stem">STEM & Innovation</button>
-          <button type="button" class="filter-pill" data-filter="arts">Visual & Performing Arts</button>
-          <button type="button" class="filter-pill" data-filter="boarding">Boarding Academies</button>
-        </div>
-      </div>
-
-      <!-- School Cards Grid -->
-      <div class="schools-grid" id="schoolsGrid">
-        <!-- Dynamically injected via JavaScript, with fallback cards -->
-      </div>
-
-      <!-- Empty state when no school matches -->
-      <div class="no-results" id="noResults" style="display: none;">
-        <i class="fa-regular fa-folder-open"></i>
-        <h3>No matching schools found</h3>
-        <p>Try searching for a different name, city, or clearing your active filters. You can also apply to any unlisted school using our Universal Application!</p>
-        <button type="button" class="btn btn-primary" id="resetFiltersBtn">Reset Filters</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Universal Application Form Section -->
-  <section class="section form-section" id="apply">
-    <div class="container">
-      <div class="form-wrapper">
-        <div class="form-header">
-          <div class="form-crest"><i class="fa-solid fa-file-signature"></i></div>
-          <h2 class="form-title">Universal School Application</h2>
-          <p class="form-subtitle">Complete this single standardized application to apply to any partner school or enter your chosen institution. All data is securely encrypted.</p>
-        </div>
-
-        <form id="admissionForm" class="styled-form" novalidate>
-          
-          <!-- Fieldset 1: Institution Selection -->
-          <div class="form-group-section">
-            <h3 class="form-section-heading">
-              <i class="fa-solid fa-school-flag"></i> 1. Target Institution Selection
-            </h3>
-            <p class="form-section-desc">Select the primary school you wish to apply to, or select "Other / Custom School" to apply to any school not yet listed.</p>
-
-            <div class="form-row-2">
-              <div class="input-field">
-                <label for="primarySchool">Select Target School <span class="required">*</span></label>
-                <select id="primarySchool" name="primarySchool" required>
-                  <option value="">-- Choose a School --</option>
-                  <option value="Walker Academy">Walker Academy (Boston, MA &bull; Grades K-12)</option>
-                  <option value="Oakridge International Preparatory">Oakridge International Preparatory (San Francisco, CA &bull; Grades 6-12)</option>
-                  <option value="St. Augustine Preparatory School">St. Augustine Preparatory (Chicago, IL &bull; Grades 9-12)</option>
-                  <option value="Vanguard STEM Academy">Vanguard STEM Academy (Austin, TX &bull; Grades 6-12)</option>
-                  <option value="Beacon Hill Academy">Beacon Hill Academy (Seattle, WA &bull; Grades K-8)</option>
-                  <option value="Summit Classical Day School">Summit Classical Day School (Denver, CO &bull; Grades K-12)</option>
-                  <option value="Cambridge Collegiate Institute">Cambridge Collegiate Institute (New York, NY &bull; Grades 9-12)</option>
-                  <option value="custom">Other / Custom School (Enter below)</option>
-                </select>
-                <span class="error-msg">Please select a school to apply to.</span>
-              </div>
-
-              <div class="input-field" id="customSchoolField" style="display: none;">
-                <label for="customSchoolName">Custom School Name <span class="required">*</span></label>
-                <input type="text" id="customSchoolName" name="customSchoolName" placeholder="Enter school name and city..." />
-                <span class="error-msg">Please enter the school's name.</span>
-              </div>
+          <!-- Hero Quick Search -->
+          <div class="hero-search-box">
+            <div class="search-input-wrap">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="heroSearchInput" placeholder="Search schools by name, city, or focus (e.g. Walker Academy, STEM, IB)..." />
             </div>
+            <button type="button" id="heroSearchBtn" class="btn btn-gold">
+              Find Schools
+            </button>
+          </div>
 
-            <!-- Optional Secondary School Choices -->
-            <div class="input-field">
-              <label for="secondarySchools">Additional School Applications (Optional)</label>
-              <select id="secondarySchools" name="secondarySchools" multiple class="multi-select-box">
-                <option value="Walker Academy">Walker Academy</option>
-                <option value="Oakridge International Preparatory">Oakridge International Preparatory</option>
-                <option value="St. Augustine Preparatory School">St. Augustine Preparatory School</option>
-                <option value="Vanguard STEM Academy">Vanguard STEM Academy</option>
-                <option value="Beacon Hill Academy">Beacon Hill Academy</option>
-                <option value="Summit Classical Day School">Summit Classical Day School</option>
-                <option value="Cambridge Collegiate Institute">Cambridge Collegiate Institute</option>
-              </select>
-              <small class="helper-text">Hold Ctrl (Windows) or Cmd (Mac) to select multiple secondary institutions for automatic dual submission.</small>
+          <div class="hero-actions">
+            <a href="#apply" class="btn btn-primary btn-lg">
+              <i class="fa-solid fa-pen-to-square"></i> Begin Universal Application
+            </a>
+            <button type="button" class="btn btn-gold btn-lg" id="launchSmsHeroBtn">
+              <i class="fa-solid fa-gauge-high"></i> Open School Management Console
+            </button>
+            <a href="#schools" class="btn btn-secondary btn-lg">
+              <i class="fa-solid fa-compass"></i> Browse Directory
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats Ribbon -->
+      <div class="stats-ribbon">
+        <div class="container stats-grid">
+          <div class="stat-card">
+            <span class="stat-number">520+</span>
+            <span class="stat-label">Partner Schools on SMS</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">48,000+</span>
+            <span class="stat-label">Active Enrolled Students</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">96.4%</span>
+            <span class="stat-label">Average Daily Attendance</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">$45M+</span>
+            <span class="stat-label">Tuition Managed Online</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- How It Works Section -->
+    <section class="section how-section" id="how-it-works">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">UNIFIED ECOSYSTEM</span>
+          <h2 class="section-title">From First Application to Graduation</h2>
+          <p class="section-subtitle">We bridge the gap between prospective families and school administration with an integrated digital journey.</p>
+        </div>
+
+        <div class="steps-timeline">
+          <div class="step-item">
+            <div class="step-counter">1</div>
+            <div class="step-content">
+              <h4>Explore &amp; Apply</h4>
+              <p>Families discover accredited partner schools and submit a standardized universal application in minutes.</p>
             </div>
           </div>
 
-          <!-- Fieldset 2: Student Information -->
-          <div class="form-group-section">
-            <h3 class="form-section-heading">
-              <i class="fa-regular fa-id-badge"></i> 2. Student Information
-            </h3>
+          <div class="step-item">
+            <div class="step-counter">2</div>
+            <div class="step-content">
+              <h4>Direct SMS Queue</h4>
+              <p>Admissions teams instantly receive applications in their administrative dashboard for document review and scoring.</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-counter">3</div>
+            <div class="step-content">
+              <h4>1-Click Enrollment</h4>
+              <p>Admitted applicants are converted directly into enrolled students with generated Student IDs in the SIS directory.</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-counter">4</div>
+            <div class="step-content">
+              <h4>Daily School Operations</h4>
+              <p>Faculty and parents manage daily attendance, report cards, gradebooks, timetable schedules, and tuition billing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- School Directory Section -->
+    <section class="section schools-section" id="schools">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">INSTITUTION DIRECTORY</span>
+          <h2 class="section-title">Discover Accredited Partner Schools</h2>
+          <p class="section-subtitle">Find the ideal learning environment for your child across leading day, boarding, STEM, and preparatory academies.</p>
+        </div>
+
+        <!-- Search & Filters -->
+        <div class="directory-controls">
+          <div class="search-bar-wrapper">
+            <i class="fa-solid fa-search"></i>
+            <input type="text" id="schoolSearch" placeholder="Search schools by name, city, state, or focus..." />
+            <button type="button" id="clearSearchBtn" class="clear-btn" title="Clear search">&times;</button>
+          </div>
+
+          <div class="filter-pills" id="filterPills">
+            <button type="button" class="filter-pill active" data-filter="all">All Schools</button>
+            <button type="button" class="filter-pill" data-filter="lower">Lower School (K–5)</button>
+            <button type="button" class="filter-pill" data-filter="middle">Middle School (6–8)</button>
+            <button type="button" class="filter-pill" data-filter="upper">Upper School (9–12)</button>
+            <button type="button" class="filter-pill" data-filter="stem">STEM &amp; Innovation</button>
+            <button type="button" class="filter-pill" data-filter="arts">Visual &amp; Performing Arts</button>
+            <button type="button" class="filter-pill" data-filter="boarding">Boarding Academies</button>
+          </div>
+        </div>
+
+        <!-- School Cards Grid -->
+        <div class="schools-grid" id="schoolsGrid"></div>
+
+        <!-- Empty state -->
+        <div class="no-results" id="noResults" style="display: none;">
+          <i class="fa-regular fa-folder-open"></i>
+          <h3>No matching schools found</h3>
+          <p>Try searching for a different name, city, or clearing your active filters. You can also apply to any unlisted school using our Universal Application!</p>
+          <button type="button" class="btn btn-primary" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Universal Application Form Section -->
+    <section class="section form-section" id="apply">
+      <div class="container">
+        <div class="form-wrapper">
+          <div class="form-header">
+            <div class="form-crest"><i class="fa-solid fa-file-signature"></i></div>
+            <h2 class="form-title">Universal School Application</h2>
+            <p class="form-subtitle">Complete this standardized application to apply to any partner school. Submitted applications feed automatically into the institution's SMS admissions queue.</p>
+          </div>
+
+          <form id="admissionForm" class="styled-form" novalidate>
             
-            <div class="form-row-2">
-              <div class="input-field">
-                <label for="studentFirstName">First Name <span class="required">*</span></label>
-                <input type="text" id="studentFirstName" name="studentFirstName" placeholder="e.g. Maya" required />
-                <span class="error-msg">Please enter student's first name.</span>
-              </div>
-              <div class="input-field">
-                <label for="studentLastName">Last Name <span class="required">*</span></label>
-                <input type="text" id="studentLastName" name="studentLastName" placeholder="e.g. Lin" required />
-                <span class="error-msg">Please enter student's last name.</span>
-              </div>
-            </div>
+            <!-- Target Institution -->
+            <div class="form-group-section">
+              <h3 class="form-section-heading">
+                <i class="fa-solid fa-school-flag"></i> 1. Target Institution Selection
+              </h3>
+              <p class="form-section-desc">Select your target school or choose "Other / Custom School" to enter any institution.</p>
 
-            <div class="form-row-3">
-              <div class="input-field">
-                <label for="studentDob">Date of Birth <span class="required">*</span></label>
-                <input type="date" id="studentDob" name="studentDob" required />
-                <span class="error-msg">Please select student's date of birth.</span>
+              <div class="form-row-2">
+                <div class="input-field">
+                  <label for="primarySchool">Select Target School <span class="required">*</span></label>
+                  <select id="primarySchool" name="primarySchool" required>
+                    <option value="">-- Choose a School --</option>
+                    <option value="Walker Academy">Walker Academy (Boston, MA &bull; Grades K-12)</option>
+                    <option value="Oakridge International Preparatory">Oakridge International Preparatory (San Francisco, CA &bull; Grades 6-12)</option>
+                    <option value="St. Augustine Preparatory School">St. Augustine Preparatory (Chicago, IL &bull; Grades 9-12)</option>
+                    <option value="Vanguard STEM Academy">Vanguard STEM Academy (Austin, TX &bull; Grades 6-12)</option>
+                    <option value="Beacon Hill Academy">Beacon Hill Academy (Seattle, WA &bull; Grades K-8)</option>
+                    <option value="Summit Classical Day School">Summit Classical Day School (Denver, CO &bull; Grades K-12)</option>
+                    <option value="Cambridge Collegiate Institute">Cambridge Collegiate Institute (New York, NY &bull; Grades 9-12)</option>
+                    <option value="custom">Other / Custom School (Enter below)</option>
+                  </select>
+                  <span class="error-msg">Please select a school to apply to.</span>
+                </div>
+
+                <div class="input-field" id="customSchoolField" style="display: none;">
+                  <label for="customSchoolName">Custom School Name <span class="required">*</span></label>
+                  <input type="text" id="customSchoolName" name="customSchoolName" placeholder="Enter school name and city..." />
+                  <span class="error-msg">Please enter the school's name.</span>
+                </div>
               </div>
+
+              <!-- Secondary schools -->
               <div class="input-field">
-                <label for="studentGender">Gender <span class="required">*</span></label>
-                <select id="studentGender" name="studentGender" required>
-                  <option value="">Select Gender</option>
-                  <option value="Female">Female</option>
-                  <option value="Male">Male</option>
-                  <option value="Non-Binary">Non-Binary</option>
-                  <option value="Prefer not to say">Prefer not to say</option>
+                <label for="secondarySchools">Additional School Applications (Optional)</label>
+                <select id="secondarySchools" name="secondarySchools" multiple class="multi-select-box">
+                  <option value="Walker Academy">Walker Academy</option>
+                  <option value="Oakridge International Preparatory">Oakridge International Preparatory</option>
+                  <option value="St. Augustine Preparatory School">St. Augustine Preparatory School</option>
+                  <option value="Vanguard STEM Academy">Vanguard STEM Academy</option>
+                  <option value="Beacon Hill Academy">Beacon Hill Academy</option>
+                  <option value="Summit Classical Day School">Summit Classical Day School</option>
+                  <option value="Cambridge Collegiate Institute">Cambridge Collegiate Institute</option>
                 </select>
-                <span class="error-msg">Please select gender.</span>
-              </div>
-              <div class="input-field">
-                <label for="gradeApplying">Grade Applying For <span class="required">*</span></label>
-                <select id="gradeApplying" name="gradeApplying" required>
-                  <option value="">Select Grade</option>
-                  <optgroup label="Lower School">
-                    <option value="Kindergarten">Kindergarten</option>
-                    <option value="Grade 1">Grade 1</option>
-                    <option value="Grade 2">Grade 2</option>
-                    <option value="Grade 3">Grade 3</option>
-                    <option value="Grade 4">Grade 4</option>
-                    <option value="Grade 5">Grade 5</option>
-                  </optgroup>
-                  <optgroup label="Middle School">
-                    <option value="Grade 6">Grade 6</option>
-                    <option value="Grade 7">Grade 7</option>
-                    <option value="Grade 8">Grade 8</option>
-                  </optgroup>
-                  <optgroup label="Upper School">
-                    <option value="Grade 9">Grade 9 (Freshman)</option>
-                    <option value="Grade 10">Grade 10 (Sophomore)</option>
-                    <option value="Grade 11">Grade 11 (Junior)</option>
-                    <option value="Grade 12">Grade 12 (Senior)</option>
-                  </optgroup>
-                </select>
-                <span class="error-msg">Please select target grade.</span>
+                <small class="helper-text">Hold Ctrl (Windows) or Cmd (Mac) to select multiple secondary institutions for automatic dual submission.</small>
               </div>
             </div>
 
-            <div class="form-row-2">
-              <div class="input-field">
-                <label for="enrollmentTerm">Desired Start Term <span class="required">*</span></label>
-                <select id="enrollmentTerm" name="enrollmentTerm" required>
-                  <option value="Fall 2025">Fall 2025 (Standard Academic Cycle)</option>
-                  <option value="Spring 2026">Spring 2026 (Mid-Year Transfer)</option>
-                  <option value="Fall 2026">Fall 2026 (Early Registration)</option>
-                </select>
+            <!-- Student Info -->
+            <div class="form-group-section">
+              <h3 class="form-section-heading">
+                <i class="fa-regular fa-id-badge"></i> 2. Student Information
+              </h3>
+              
+              <div class="form-row-2">
+                <div class="input-field">
+                  <label for="studentFirstName">First Name <span class="required">*</span></label>
+                  <input type="text" id="studentFirstName" name="studentFirstName" placeholder="e.g. Maya" required />
+                  <span class="error-msg">Please enter student's first name.</span>
+                </div>
+                <div class="input-field">
+                  <label for="studentLastName">Last Name <span class="required">*</span></label>
+                  <input type="text" id="studentLastName" name="studentLastName" placeholder="e.g. Lin" required />
+                  <span class="error-msg">Please enter student's last name.</span>
+                </div>
               </div>
-              <div class="input-field">
-                <label for="boardingStatus">Day Student or Boarding? <span class="required">*</span></label>
-                <select id="boardingStatus" name="boardingStatus" required>
-                  <option value="Day Student">Day Student (Commuter)</option>
-                  <option value="5-Day Boarding">5-Day Boarding (Mon–Fri)</option>
-                  <option value="7-Day Full Boarding">7-Day Full Boarding</option>
-                </select>
-              </div>
-            </div>
-          </div>
 
-          <!-- Fieldset 3: Parent / Guardian Information -->
-          <div class="form-group-section">
-            <h3 class="form-section-heading">
-              <i class="fa-solid fa-users"></i> 3. Parent / Guardian Information
-            </h3>
-
-            <div class="form-row-2">
-              <div class="input-field">
-                <label for="guardianName">Primary Guardian Name <span class="required">*</span></label>
-                <input type="text" id="guardianName" name="guardianName" placeholder="e.g. David Lin" required />
-                <span class="error-msg">Please enter guardian's full name.</span>
+              <div class="form-row-3">
+                <div class="input-field">
+                  <label for="studentDob">Date of Birth <span class="required">*</span></label>
+                  <input type="date" id="studentDob" name="studentDob" required />
+                  <span class="error-msg">Please select date of birth.</span>
+                </div>
+                <div class="input-field">
+                  <label for="studentGender">Gender <span class="required">*</span></label>
+                  <select id="studentGender" name="studentGender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                    <option value="Non-Binary">Non-Binary</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                  </select>
+                  <span class="error-msg">Please select gender.</span>
+                </div>
+                <div class="input-field">
+                  <label for="gradeApplying">Grade Applying For <span class="required">*</span></label>
+                  <select id="gradeApplying" name="gradeApplying" required>
+                    <option value="">Select Grade</option>
+                    <optgroup label="Lower School">
+                      <option value="Kindergarten">Kindergarten</option>
+                      <option value="Grade 1">Grade 1</option>
+                      <option value="Grade 2">Grade 2</option>
+                      <option value="Grade 3">Grade 3</option>
+                      <option value="Grade 4">Grade 4</option>
+                      <option value="Grade 5">Grade 5</option>
+                    </optgroup>
+                    <optgroup label="Middle School">
+                      <option value="Grade 6">Grade 6</option>
+                      <option value="Grade 7">Grade 7</option>
+                      <option value="Grade 8">Grade 8</option>
+                    </optgroup>
+                    <optgroup label="Upper School">
+                      <option value="Grade 9">Grade 9 (Freshman)</option>
+                      <option value="Grade 10">Grade 10 (Sophomore)</option>
+                      <option value="Grade 11">Grade 11 (Junior)</option>
+                      <option value="Grade 12">Grade 12 (Senior)</option>
+                    </optgroup>
+                  </select>
+                  <span class="error-msg">Please select target grade.</span>
+                </div>
               </div>
-              <div class="input-field">
-                <label for="guardianRelationship">Relationship to Student <span class="required">*</span></label>
-                <select id="guardianRelationship" name="guardianRelationship" required>
-                  <option value="">Select Relationship</option>
-                  <option value="Mother">Mother</option>
-                  <option value="Father">Father</option>
-                  <option value="Legal Guardian">Legal Guardian</option>
-                  <option value="Grandparent">Grandparent</option>
-                  <option value="Other">Other</option>
-                </select>
-                <span class="error-msg">Please select relationship.</span>
-              </div>
-            </div>
 
-            <div class="form-row-2">
-              <div class="input-field">
-                <label for="guardianEmail">Email Address <span class="required">*</span></label>
-                <input type="email" id="guardianEmail" name="guardianEmail" placeholder="guardian@example.com" required />
-                <span class="error-msg">Please provide a valid email address.</span>
-              </div>
-              <div class="input-field">
-                <label for="guardianPhone">Phone Number <span class="required">*</span></label>
-                <input type="tel" id="guardianPhone" name="guardianPhone" placeholder="(555) 000-0000" required />
-                <span class="error-msg">Please enter a valid phone number.</span>
-              </div>
-            </div>
-
-            <div class="input-field">
-              <label for="homeAddress">Primary Residential Address <span class="required">*</span></label>
-              <input type="text" id="homeAddress" name="homeAddress" placeholder="Street Address, City, State, ZIP Code" required />
-              <span class="error-msg">Please enter home address.</span>
-            </div>
-          </div>
-
-          <!-- Fieldset 4: Academic Background & Statement -->
-          <div class="form-group-section">
-            <h3 class="form-section-heading">
-              <i class="fa-solid fa-book-open"></i> 4. Academic Background & Personal Statement
-            </h3>
-
-            <div class="form-row-2">
-              <div class="input-field">
-                <label for="currentSchool">Current School Name & City</label>
-                <input type="text" id="currentSchool" name="currentSchool" placeholder="e.g. Lincoln Middle School, Chicago" />
-              </div>
-              <div class="input-field">
-                <label for="primaryInterest">Primary Extracurricular Passion</label>
-                <select id="primaryInterest" name="primaryInterest">
-                  <option value="STEM / Robotics / Coding">STEM / Robotics / Coding</option>
-                  <option value="Competitive Athletics / Sports">Competitive Athletics / Sports</option>
-                  <option value="Music / Orchestra / Vocal Arts">Music / Orchestra / Vocal Arts</option>
-                  <option value="Speech, Debate & Model UN">Speech, Debate & Model UN</option>
-                  <option value="Visual Arts & Film">Visual Arts & Film</option>
-                  <option value="Community Service & Leadership">Community Service & Leadership</option>
-                  <option value="Other">Other</option>
-                </select>
+              <div class="form-row-2">
+                <div class="input-field">
+                  <label for="enrollmentTerm">Desired Start Term <span class="required">*</span></label>
+                  <select id="enrollmentTerm" name="enrollmentTerm" required>
+                    <option value="Fall 2025">Fall 2025 (Standard Academic Cycle)</option>
+                    <option value="Spring 2026">Spring 2026 (Mid-Year Transfer)</option>
+                    <option value="Fall 2026">Fall 2026 (Early Registration)</option>
+                  </select>
+                </div>
+                <div class="input-field">
+                  <label for="boardingStatus">Day Student or Boarding? <span class="required">*</span></label>
+                  <select id="boardingStatus" name="boardingStatus" required>
+                    <option value="Day Student">Day Student (Commuter)</option>
+                    <option value="5-Day Boarding">5-Day Boarding (Mon–Fri)</option>
+                    <option value="7-Day Full Boarding">7-Day Full Boarding</option>
+                  </select>
+                </div>
               </div>
             </div>
 
-            <div class="input-field">
-              <label for="statement">Student Statement / Family Introduction <span class="required">*</span></label>
-              <textarea id="statement" name="statement" rows="4" placeholder="Briefly introduce the applicant's learning interests, goals, and what you are seeking in an educational community (minimum 10 characters)..." required></textarea>
-              <span class="error-msg">Please write a brief statement.</span>
+            <!-- Guardian Info -->
+            <div class="form-group-section">
+              <h3 class="form-section-heading">
+                <i class="fa-solid fa-users"></i> 3. Parent / Guardian Information
+              </h3>
+
+              <div class="form-row-2">
+                <div class="input-field">
+                  <label for="guardianName">Primary Guardian Name <span class="required">*</span></label>
+                  <input type="text" id="guardianName" name="guardianName" placeholder="e.g. David Lin" required />
+                  <span class="error-msg">Please enter guardian's full name.</span>
+                </div>
+                <div class="input-field">
+                  <label for="guardianRelationship">Relationship to Student <span class="required">*</span></label>
+                  <select id="guardianRelationship" name="guardianRelationship" required>
+                    <option value="">Select Relationship</option>
+                    <option value="Mother">Mother</option>
+                    <option value="Father">Father</option>
+                    <option value="Legal Guardian">Legal Guardian</option>
+                    <option value="Grandparent">Grandparent</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <span class="error-msg">Please select relationship.</span>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="input-field">
+                  <label for="guardianEmail">Email Address <span class="required">*</span></label>
+                  <input type="email" id="guardianEmail" name="guardianEmail" placeholder="guardian@example.com" required />
+                  <span class="error-msg">Please provide a valid email address.</span>
+                </div>
+                <div class="input-field">
+                  <label for="guardianPhone">Phone Number <span class="required">*</span></label>
+                  <input type="tel" id="guardianPhone" name="guardianPhone" placeholder="(555) 000-0000" required />
+                  <span class="error-msg">Please enter a valid phone number.</span>
+                </div>
+              </div>
+
+              <div class="input-field">
+                <label for="homeAddress">Primary Residential Address <span class="required">*</span></label>
+                <input type="text" id="homeAddress" name="homeAddress" placeholder="Street Address, City, State, ZIP Code" required />
+                <span class="error-msg">Please enter home address.</span>
+              </div>
             </div>
 
-            <!-- Financial Aid Interest -->
+            <!-- Statement & Passions -->
+            <div class="form-group-section">
+              <h3 class="form-section-heading">
+                <i class="fa-solid fa-book-open"></i> 4. Academic Background &amp; Personal Statement
+              </h3>
+
+              <div class="form-row-2">
+                <div class="input-field">
+                  <label for="currentSchool">Current School Name &amp; City</label>
+                  <input type="text" id="currentSchool" name="currentSchool" placeholder="e.g. Lincoln Middle School, Chicago" />
+                </div>
+                <div class="input-field">
+                  <label for="primaryInterest">Primary Extracurricular Passion</label>
+                  <select id="primaryInterest" name="primaryInterest">
+                    <option value="STEM / Robotics / Coding">STEM / Robotics / Coding</option>
+                    <option value="Competitive Athletics / Sports">Competitive Athletics / Sports</option>
+                    <option value="Music / Orchestra / Vocal Arts">Music / Orchestra / Vocal Arts</option>
+                    <option value="Speech, Debate &amp; Model UN">Speech, Debate &amp; Model UN</option>
+                    <option value="Visual Arts &amp; Film">Visual Arts &amp; Film</option>
+                    <option value="Community Service &amp; Leadership">Community Service &amp; Leadership</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="input-field">
+                <label for="statement">Student Statement / Family Introduction <span class="required">*</span></label>
+                <textarea id="statement" name="statement" rows="4" placeholder="Briefly introduce the applicant's learning interests, goals, and what you are seeking in an educational community (minimum 10 characters)..." required></textarea>
+                <span class="error-msg">Please write a brief statement.</span>
+              </div>
+
+              <div class="checkbox-container">
+                <input type="checkbox" id="aidInterest" name="aidInterest" />
+                <label for="aidInterest">
+                  Our family wishes to be considered for need-based tuition assistance and merit scholarships.
+                </label>
+              </div>
+            </div>
+
+            <!-- Agreement -->
             <div class="checkbox-container">
-              <input type="checkbox" id="aidInterest" name="aidInterest" />
-              <label for="aidInterest">
-                Our family wishes to be considered for need-based tuition assistance and merit scholarships.
+              <input type="checkbox" id="agreement" name="agreement" required />
+              <label for="agreement">
+                I certify that all information submitted is accurate and consent to transmit this application directly into the school's SMS admissions queue. <span class="required">*</span>
               </label>
             </div>
+            <span class="error-msg checkbox-error" id="agreementError">You must confirm accuracy before submitting.</span>
+
+            <!-- Submit Button -->
+            <div class="form-actions">
+              <button type="submit" id="submitBtn" class="btn btn-primary btn-block btn-lg">
+                <span class="btn-text"><i class="fa-solid fa-paper-plane"></i> Submit Universal Application</span>
+                <span class="btn-spinner"><i class="fa-solid fa-circle-notch fa-spin"></i> Transmitting to School SMS Queue...</span>
+              </button>
+            </div>
+
+            <p class="form-disclaimer">
+              <i class="fa-solid fa-shield-halved"></i> Transmitted with 256-bit SSL encryption directly into institutional SIS records under FERPA &amp; COPPA guidelines.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Status Tracker Section -->
+    <section class="section tracker-section" id="track">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">REAL-TIME PORTAL</span>
+          <h2 class="section-title">Track Your Application Status</h2>
+          <p class="section-subtitle">Enter your generated Application Reference ID (e.g. <code>ADM-2025-XXXX</code>) or Guardian Email to view admissions milestones across your chosen schools.</p>
+        </div>
+
+        <div class="tracker-card">
+          <form id="trackerForm" class="tracker-form">
+            <div class="tracker-input-group">
+              <i class="fa-solid fa-barcode"></i>
+              <input type="text" id="trackerInput" placeholder="Enter Reference ID (e.g. ADM-2025-8491) or Guardian Email..." required />
+              <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-magnifying-glass"></i> Check Status
+              </button>
+            </div>
+          </form>
+
+          <!-- Result -->
+          <div class="tracker-result" id="trackerResult" style="display: none;">
+            <div class="tracker-meta">
+              <div>
+                <span class="tracker-sub">Applicant:</span>
+                <h3 id="trackStudentName">Alexander Hamilton</h3>
+              </div>
+              <div class="text-right">
+                <span class="tracker-sub">Reference ID:</span>
+                <span class="badge-ref" id="trackRefId">ADM-2025-8491</span>
+              </div>
+            </div>
+
+            <div class="tracker-schools-list">
+              <span class="tracker-sub">Submitted To:</span>
+              <div class="tags-row" id="trackSchoolsList">
+                <span class="tag-pill">Walker Academy</span>
+              </div>
+            </div>
+
+            <div class="progress-stepper">
+              <div class="stepper-step completed" id="step1">
+                <div class="step-icon"><i class="fa-solid fa-check"></i></div>
+                <div class="step-info">
+                  <strong>Application Received</strong>
+                  <span>Logged in School SMS</span>
+                </div>
+              </div>
+              <div class="stepper-step in-progress" id="step2">
+                <div class="step-icon"><i class="fa-solid fa-file-lines"></i></div>
+                <div class="step-info">
+                  <strong>Records Under Review</strong>
+                  <span>Admissions Directorate</span>
+                </div>
+              </div>
+              <div class="stepper-step" id="step3">
+                <div class="step-icon"><i class="fa-solid fa-comments"></i></div>
+                <div class="step-info">
+                  <strong>Family Interview</strong>
+                  <span>Pending Schedule</span>
+                </div>
+              </div>
+              <div class="stepper-step" id="step4">
+                <div class="step-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+                <div class="step-info">
+                  <strong>Admission Decision</strong>
+                  <span>Decision Notification</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tracker-footer-note">
+              <p><i class="fa-solid fa-circle-info"></i> Your application has been logged into the school's SMS management system. Check back here or monitor your email for interview invitations.</p>
+            </div>
           </div>
 
-          <!-- Agreement Checkbox -->
-          <div class="checkbox-container">
-            <input type="checkbox" id="agreement" name="agreement" required />
-            <label for="agreement">
-              I certify that all information submitted in this universal application is accurate. I authorize AdmissionHub to securely share this profile with the designated schools. <span class="required">*</span>
-            </label>
+          <div class="tracker-not-found" id="trackerNotFound" style="display: none;">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <p>No application found with that reference ID or email. Please double-check your code or submit an application above.</p>
           </div>
-          <span class="error-msg checkbox-error" id="agreementError">You must confirm accuracy before submitting.</span>
+        </div>
+      </div>
+    </section>
 
-          <!-- Submit Button -->
-          <div class="form-actions">
-            <button type="submit" id="submitBtn" class="btn btn-primary btn-block btn-lg">
-              <span class="btn-text"><i class="fa-solid fa-paper-plane"></i> Submit Universal Application</span>
-              <span class="btn-spinner"><i class="fa-solid fa-circle-notch fa-spin"></i> Transmitting to Selected Schools...</span>
+    <!-- For Schools Section -->
+    <section class="section for-schools-section" id="for-schools">
+      <div class="container">
+        <div class="for-schools-box">
+          <div class="for-schools-content">
+            <span class="section-tag-light">INSTITUTIONAL SOLUTION</span>
+            <h2 class="for-schools-title">A Complete School Operating System</h2>
+            <p class="for-schools-desc">
+              AdmissionHub powers admissions and everyday operations for top schools. From managing prospective applicant pipelines to running daily classroom attendance, grading term reports, and tracking tuition billing.
+            </p>
+            <div class="for-schools-features">
+              <div class="school-feat"><i class="fa-solid fa-bolt"></i> Unified admissions queue with 1-click SIS enrollment</div>
+              <div class="school-feat"><i class="fa-solid fa-calendar-check"></i> Real-time daily classroom attendance tracking</div>
+              <div class="school-feat"><i class="fa-solid fa-calculator"></i> Digital Gradebook with automated GPA and report cards</div>
+              <div class="school-feat"><i class="fa-solid fa-file-invoice-dollar"></i> Student tuition invoicing and payment logging</div>
+            </div>
+            <div class="for-schools-action">
+              <button type="button" class="btn btn-gold btn-lg" id="openSchoolPartnerModal">
+                <i class="fa-solid fa-plus-circle"></i> Register Your Institution
+              </button>
+              <button type="button" class="btn btn-outline-white btn-lg" id="launchSmsBannerBtn">
+                <i class="fa-solid fa-laptop-code"></i> Open Live SMS Demo
+              </button>
+            </div>
+          </div>
+          <div class="for-schools-card">
+            <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+            <blockquote class="partner-quote">
+              "Connecting our admissions funnel directly into our daily student attendance and gradebook saved our administrative office hundreds of hours every semester."
+            </blockquote>
+            <div class="partner-author">
+              <strong>Marcus Vance</strong>
+              <span>Dean of Academic Operations, Oakridge Preparatory</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section faq-section" id="faq">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">FREQUENT QUESTIONS</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-subtitle">Learn more about the universal application process, participating schools, and the School Management System.</p>
+        </div>
+
+        <div class="faq-container">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>What is the relationship between the Admissions Portal and the School Management System (SMS)?</span>
+              <i class="fa-solid fa-chevron-down faq-chevron"></i>
             </button>
+            <div class="faq-answer">
+              <p>They are completely integrated! Families submit applications through the public portal. Those applications instantly populate the school's SMS admissions queue, where administrators can review, accept, and enroll students into active SIS records with a single click.</p>
+            </div>
           </div>
 
-          <p class="form-disclaimer">
-            <i class="fa-solid fa-shield-halved"></i> Fully compliant with FERPA, COPPA, and student privacy standards. Transmitted via 256-bit SSL encryption.
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>What roles does the School Management System support?</span>
+              <i class="fa-solid fa-chevron-down faq-chevron"></i>
+            </button>
+            <div class="faq-answer">
+              <p>The SMS supports three primary roles: <strong>Administrator / Principal</strong> (manages overall admissions, enrolled student directory, faculty, and tuition), <strong>Teacher / Faculty</strong> (marks daily attendance and updates digital gradebook marks), and <strong>Student / Parent</strong> (views report cards, timetable, and tuition fee status).</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Can parents and students view their live academic and fee status?</span>
+              <i class="fa-solid fa-chevron-down faq-chevron"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. Once a student is enrolled, families can access their personal portal in the SMS Console to view their digital Student ID card, current term GPA, attendance percentage, weekly class schedule, and tuition payment invoices.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Can any school implement AdmissionHub SMS?</span>
+              <i class="fa-solid fa-chevron-down faq-chevron"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. Whether you are a private academy, public school, international boarding school, or charter network, schools can register their institution on the network to immediately activate their digital admissions pipeline and operational SMS dashboard.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Public Footer -->
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-col brand-col">
+          <div class="footer-logo">
+            <i class="fa-solid fa-landmark"></i>
+            <span>ADMISSION<span class="text-gold">HUB</span> &bull; SMS</span>
+          </div>
+          <p class="footer-mission">
+            The unified school management ecosystem and universal admissions portal connecting students, teachers, and administrators.
           </p>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- Live Application Status Tracker Section -->
-  <section class="section tracker-section" id="track">
-    <div class="container">
-      <div class="section-header text-center">
-        <span class="section-tag">REAL-TIME PORTAL</span>
-        <h2 class="section-title">Track Your Application Status</h2>
-        <p class="section-subtitle">Enter your generated Application Reference ID (e.g. <code>ADM-2025-XXXX</code>) or Guardian Email to view admissions milestones across your chosen schools.</p>
-      </div>
-
-      <div class="tracker-card">
-        <form id="trackerForm" class="tracker-form">
-          <div class="tracker-input-group">
-            <i class="fa-solid fa-barcode"></i>
-            <input type="text" id="trackerInput" placeholder="Enter Reference ID (e.g. ADM-2025-1024) or Guardian Email..." required />
-            <button type="submit" class="btn btn-primary">
-              <i class="fa-solid fa-magnifying-glass"></i> Check Status
-            </button>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
           </div>
-        </form>
+        </div>
 
-        <!-- Dynamic Status Result Box -->
-        <div class="tracker-result" id="trackerResult" style="display: none;">
-          <div class="tracker-meta">
+        <div class="footer-col">
+          <h4 class="footer-title">For Families</h4>
+          <ul class="footer-links">
+            <li><a href="#schools">School Directory</a></li>
+            <li><a href="#apply">Universal Application</a></li>
+            <li><a href="#track">Track Application</a></li>
+            <li><a href="#" id="footerOpenSmsStudent">Student &amp; Parent Portal</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">School Operations</h4>
+          <ul class="footer-links">
+            <li><a href="#" id="footerOpenSmsAdmin">Administrator Dashboard</a></li>
+            <li><a href="#" id="footerOpenSmsTeacher">Teacher Attendance &amp; Gradebook</a></li>
+            <li><a href="#" id="footerListSchool">Register Institution</a></li>
+            <li><a href="#">SIS Data Integration</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">System Support</h4>
+          <div class="footer-contact-info">
+            <p><i class="fa-solid fa-headset"></i> (800) 555-ADMIT (2364)</p>
+            <p><i class="fa-solid fa-envelope"></i> help@admissionhub.org</p>
+            <p><i class="fa-solid fa-shield-halved"></i> FERPA &amp; COPPA Certified</p>
+            <p><i class="fa-regular fa-clock"></i> 24/7 School Helpdesk</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container footer-bottom-flex">
+          <p>&copy; 2025 AdmissionHub &amp; SMS Network. All rights reserved.</p>
+          <div class="footer-legal">
+            <a href="#">Privacy Policy</a>
+            <span>&bull;</span>
+            <a href="#">Terms of Service</a>
+            <span>&bull;</span>
+            <a href="#">Student Data Security</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==========================================================================
+       SCHOOL MANAGEMENT SYSTEM (SMS) CONSOLE WORKSPACE
+       Full operational dashboard for Administrators, Teachers, and Students
+       ========================================================================== -->
+  <div id="smsConsole" class="sms-console" style="display: none;">
+    <!-- SMS Top Bar -->
+    <header class="sms-header">
+      <div class="sms-header-left">
+        <div class="sms-brand">
+          <i class="fa-solid fa-landmark text-gold"></i>
+          <span>EduSuite <strong class="text-gold">SMS</strong></span>
+        </div>
+        <span class="sms-divider">|</span>
+        
+        <!-- Active School Selector -->
+        <div class="sms-school-selector">
+          <i class="fa-solid fa-school"></i>
+          <select id="smsCurrentSchoolSelect">
+            <option value="all">All Managed Schools (Consortium)</option>
+            <option value="Walker Academy" selected>Walker Academy (Boston, MA)</option>
+            <option value="Oakridge International Preparatory">Oakridge International Preparatory</option>
+            <option value="Vanguard STEM Academy">Vanguard STEM Academy</option>
+            <option value="St. Augustine Preparatory School">St. Augustine Preparatory School</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sms-header-right">
+        <!-- Role Switcher -->
+        <div class="sms-role-switcher">
+          <span class="role-label"><i class="fa-solid fa-user-gear"></i> Role:</span>
+          <select id="smsRoleSelect">
+            <option value="admin">Administrator / Principal</option>
+            <option value="teacher">Teacher / Faculty</option>
+            <option value="student">Student / Parent View</option>
+          </select>
+        </div>
+
+        <!-- Exit Console Button -->
+        <button type="button" class="btn btn-secondary btn-sm" id="closeSmsConsoleBtn">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Exit to Public Site
+        </button>
+      </div>
+    </header>
+
+    <!-- SMS Main Body Layout -->
+    <div class="sms-layout">
+      <!-- Sidebar Navigation -->
+      <aside class="sms-sidebar" id="smsSidebar">
+        <div class="sms-user-card">
+          <div class="user-avatar" id="smsUserAvatar">AD</div>
+          <div class="user-details">
+            <strong id="smsUserName">Dr. Sarah Jenkins</strong>
+            <span id="smsUserRoleBadge" class="badge-role">Head of Administration</span>
+          </div>
+        </div>
+
+        <nav class="sms-nav">
+          <button type="button" class="sms-nav-item active" data-view="dashboard">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Executive Overview</span>
+          </button>
+
+          <button type="button" class="sms-nav-item" data-view="admissions" id="navAdmissionsBtn">
+            <i class="fa-solid fa-inbox"></i>
+            <span>Admissions Queue</span>
+            <span class="sms-nav-badge" id="admissionsBadgeCount">3</span>
+          </button>
+
+          <button type="button" class="sms-nav-item" data-view="students">
+            <i class="fa-solid fa-users"></i>
+            <span>Student Directory (SIS)</span>
+          </button>
+
+          <button type="button" class="sms-nav-item" data-view="attendance">
+            <i class="fa-solid fa-clipboard-user"></i>
+            <span>Daily Attendance</span>
+          </button>
+
+          <button type="button" class="sms-nav-item" data-view="gradebook">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Digital Gradebook</span>
+          </button>
+
+          <button type="button" class="sms-nav-item" data-view="finance">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+            <span>Tuition &amp; Billing</span>
+          </button>
+
+          <button type="button" class="sms-nav-item" data-view="studentPortal" id="navStudentPortalBtn">
+            <i class="fa-solid fa-id-card"></i>
+            <span>Student / Parent Portal</span>
+          </button>
+        </nav>
+
+        <div class="sms-sidebar-footer">
+          <div class="system-status">
+            <span class="status-indicator online"></span>
+            <span>SMS Database: Active &bull; v2.4</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- SMS Main Content Area -->
+      <main class="sms-main-content">
+        
+        <!-- ================= VIEW 1: EXECUTIVE DASHBOARD ================= -->
+        <section class="sms-view-panel active" id="view-dashboard">
+          <div class="view-header">
             <div>
-              <span class="tracker-sub">Applicant:</span>
-              <h3 id="trackStudentName">Alexander Hamilton</h3>
+              <h2 class="view-title">Executive Operational Overview</h2>
+              <p class="view-desc">Real-time indicators across enrollment, admissions, daily attendance, and tuition revenue.</p>
             </div>
-            <div class="text-right">
-              <span class="tracker-sub">Reference ID:</span>
-              <span class="badge-ref" id="trackRefId">ADM-2025-8491</span>
-            </div>
-          </div>
-
-          <div class="tracker-schools-list">
-            <span class="tracker-sub">Submitted To:</span>
-            <div class="tags-row" id="trackSchoolsList">
-              <span class="tag-pill">Walker Academy</span>
+            <div class="view-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btnQuickEnroll">
+                <i class="fa-solid fa-user-plus"></i> Quick Enroll Student
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">
+                <i class="fa-solid fa-print"></i> Print Report
+              </button>
             </div>
           </div>
 
-          <!-- Progress Stepper -->
-          <div class="progress-stepper">
-            <div class="stepper-step completed" id="step1">
-              <div class="step-icon"><i class="fa-solid fa-check"></i></div>
-              <div class="step-info">
-                <strong>Application Received</strong>
-                <span>Verified & Transmitted</span>
+          <!-- KPI Metrics Row -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-icon blue"><i class="fa-solid fa-users"></i></div>
+              <div class="kpi-info">
+                <span class="kpi-title">Active Enrolled Students</span>
+                <h3 class="kpi-value" id="kpiTotalStudents">842</h3>
+                <span class="kpi-trend positive"><i class="fa-solid fa-arrow-up"></i> +4.8% from last term</span>
               </div>
             </div>
-            <div class="stepper-step in-progress" id="step2">
-              <div class="step-icon"><i class="fa-solid fa-file-lines"></i></div>
-              <div class="step-info">
-                <strong>Records Under Review</strong>
-                <span>Admissions Directorate</span>
+
+            <div class="kpi-card">
+              <div class="kpi-icon gold"><i class="fa-solid fa-inbox"></i></div>
+              <div class="kpi-info">
+                <span class="kpi-title">Pending Admissions</span>
+                <h3 class="kpi-value text-gold" id="kpiPendingApps">3</h3>
+                <span class="kpi-trend"><i class="fa-solid fa-clock"></i> Requires review</span>
               </div>
             </div>
-            <div class="stepper-step" id="step3">
-              <div class="step-icon"><i class="fa-solid fa-comments"></i></div>
-              <div class="step-info">
-                <strong>Family Interview</strong>
-                <span>Pending Schedule</span>
+
+            <div class="kpi-card">
+              <div class="kpi-icon green"><i class="fa-solid fa-clipboard-check"></i></div>
+              <div class="kpi-info">
+                <span class="kpi-title">Today's Attendance</span>
+                <h3 class="kpi-value" id="kpiAttendanceRate">96.8%</h3>
+                <span class="kpi-trend positive"><i class="fa-solid fa-circle-check"></i> 815 Present today</span>
               </div>
             </div>
-            <div class="stepper-step" id="step4">
-              <div class="step-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
-              <div class="step-info">
-                <strong>Admission Decision</strong>
-                <span>Decision Notification</span>
+
+            <div class="kpi-card">
+              <div class="kpi-icon purple"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+              <div class="kpi-info">
+                <span class="kpi-title">Tuition Collected</span>
+                <h3 class="kpi-value" id="kpiRevenueCollected">$1,480,000</h3>
+                <span class="kpi-trend"><i class="fa-solid fa-percent"></i> 91% Collection Rate</span>
               </div>
             </div>
           </div>
 
-          <div class="tracker-footer-note">
-            <p><i class="fa-solid fa-circle-info"></i> Our central admissions team has verified your records. You will receive an email notice when interview scheduling opens.</p>
-          </div>
-        </div>
+          <!-- Dashboard Charts & Feeds Layout -->
+          <div class="dash-grid-2">
+            <!-- Enrollment by Division -->
+            <div class="dash-card">
+              <h3 class="dash-card-title"><i class="fa-solid fa-chart-simple"></i> Enrollment by Division</h3>
+              <div class="division-bars">
+                <div class="bar-group">
+                  <div class="bar-label-row">
+                    <span>Lower School (Grades K–5)</span>
+                    <strong>280 Students (33%)</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill" style="width: 33%;"></div></div>
+                </div>
 
-        <!-- Not Found Notice -->
-        <div class="tracker-not-found" id="trackerNotFound" style="display: none;">
-          <i class="fa-solid fa-circle-exclamation"></i>
-          <p>No application found with that reference ID or email. Please double-check your receipt or submit a new application above.</p>
-        </div>
-      </div>
+                <div class="bar-group">
+                  <div class="bar-label-row">
+                    <span>Middle School (Grades 6–8)</span>
+                    <strong>245 Students (29%)</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill gold" style="width: 29%;"></div></div>
+                </div>
+
+                <div class="bar-group">
+                  <div class="bar-label-row">
+                    <span>Upper School (Grades 9–12)</span>
+                    <strong>317 Students (38%)</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill green" style="width: 38%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent System Activity -->
+            <div class="dash-card">
+              <h3 class="dash-card-title"><i class="fa-solid fa-clock-rotate-left"></i> Live Activity Audit Log</h3>
+              <ul class="activity-feed" id="activityFeed">
+                <li class="activity-item">
+                  <div class="act-dot green"></div>
+                  <div class="act-text">
+                    <strong>Tuition payment received</strong>
+                    <span>Alexander Hamilton &bull; $4,500 Term 1 Tuition</span>
+                  </div>
+                  <span class="act-time">12m ago</span>
+                </li>
+                <li class="activity-item">
+                  <div class="act-dot gold"></div>
+                  <div class="act-text">
+                    <strong>New Universal Application received</strong>
+                    <span>Maya Lin &bull; Grade 9 (Freshman)</span>
+                  </div>
+                  <span class="act-time">45m ago</span>
+                </li>
+                <li class="activity-item">
+                  <div class="act-dot blue"></div>
+                  <div class="act-text">
+                    <strong>Grade 10 Attendance finalized</strong>
+                    <span>Marked by Mr. Robert Davis (98.1% present)</span>
+                  </div>
+                  <span class="act-time">2h ago</span>
+                </li>
+                <li class="activity-item">
+                  <div class="act-dot purple"></div>
+                  <div class="act-text">
+                    <strong>Student Approved &amp; Enrolled</strong>
+                    <span>Julian Vance enrolled &bull; Assigned STU-2025-0109</span>
+                  </div>
+                  <span class="act-time">5h ago</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 2: ADMISSIONS PIPELINE ================= -->
+        <section class="sms-view-panel" id="view-admissions">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title">Admissions Review Queue</h2>
+              <p class="view-desc">Review public universal applications, schedule family interviews, and approve candidates for 1-click enrollment.</p>
+            </div>
+            <div class="view-actions">
+              <span class="badge-status-pill">Automatic Sync with Public Form</span>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-header-bar">
+              <div class="table-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="admissionsSearchInput" placeholder="Search applicant by name, code, or grade..." />
+              </div>
+              <div class="table-filter">
+                <select id="admissionsStatusFilter">
+                  <option value="all">All Application Statuses</option>
+                  <option value="Pending Review">Pending Review</option>
+                  <option value="Interview Scheduled">Interview Scheduled</option>
+                  <option value="Enrolled">Enrolled</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Ref ID</th>
+                    <th>Applicant Name</th>
+                    <th>Grade Applying</th>
+                    <th>Target School</th>
+                    <th>Guardian Email</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admissionsTableBody">
+                  <!-- Injected via JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 3: STUDENT DIRECTORY (SIS) ================= -->
+        <section class="sms-view-panel" id="view-students">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title">Student Information System (SIS Directory)</h2>
+              <p class="view-desc">Centralized student academic records, guardian contacts, GPA standings, and active enrollment records.</p>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btnOpenAddStudentModal">
+                <i class="fa-solid fa-user-plus"></i> Add New Student
+              </button>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-header-bar">
+              <div class="table-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="studentsSearchInput" placeholder="Search by name, student ID, or guardian..." />
+              </div>
+              <div class="table-filter">
+                <select id="studentsGradeFilter">
+                  <option value="all">All Grades</option>
+                  <option value="Kindergarten">Kindergarten</option>
+                  <option value="Grade 1">Grade 1</option>
+                  <option value="Grade 2">Grade 2</option>
+                  <option value="Grade 6">Grade 6</option>
+                  <option value="Grade 7">Grade 7</option>
+                  <option value="Grade 8">Grade 8</option>
+                  <option value="Grade 9">Grade 9</option>
+                  <option value="Grade 10">Grade 10</option>
+                  <option value="Grade 11">Grade 11</option>
+                  <option value="Grade 12">Grade 12</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student ID</th>
+                    <th>Full Name</th>
+                    <th>Grade &amp; Section</th>
+                    <th>Guardian Name &amp; Phone</th>
+                    <th>Attendance</th>
+                    <th>Cumulative GPA</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="studentsTableBody">
+                  <!-- Injected via JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 4: DAILY ATTENDANCE ================= -->
+        <section class="sms-view-panel" id="view-attendance">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title">Daily Classroom Attendance Taker</h2>
+              <p class="view-desc">Mark student attendance in real time. Automatically updates campus attendance percentages and guardian alerts.</p>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn btn-gold btn-sm" id="btnSaveAttendance">
+                <i class="fa-solid fa-floppy-disk"></i> Save Today's Attendance
+              </button>
+            </div>
+          </div>
+
+          <div class="attendance-controls-card">
+            <div class="att-control-item">
+              <label>Academic Date:</label>
+              <input type="date" id="attendanceDateInput" />
+            </div>
+            <div class="att-control-item">
+              <label>Select Grade / Section:</label>
+              <select id="attendanceGradeSelect">
+                <option value="Grade 9-A">Grade 9 - Section A (Freshmen)</option>
+                <option value="Grade 10-A">Grade 10 - Section A (Sophomores)</option>
+                <option value="Grade 11-A">Grade 11 - Section A (Juniors)</option>
+                <option value="Grade 12-A">Grade 12 - Section A (Seniors)</option>
+                <option value="Grade 6-A">Grade 6 - Section A</option>
+              </select>
+            </div>
+            <div class="att-stats-box">
+              <span class="att-stat-pill present"><i class="fa-solid fa-check"></i> Present: <strong id="attCountPresent">0</strong></span>
+              <span class="att-stat-pill absent"><i class="fa-solid fa-xmark"></i> Absent: <strong id="attCountAbsent">0</strong></span>
+              <span class="att-stat-pill excused"><i class="fa-solid fa-clock"></i> Excused: <strong id="attCountExcused">0</strong></span>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Term Attendance</th>
+                    <th>Today's Status</th>
+                  </tr>
+                </thead>
+                <tbody id="attendanceTableBody">
+                  <!-- Injected via JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 5: DIGITAL GRADEBOOK ================= -->
+        <section class="sms-view-panel" id="view-gradebook">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title">Digital Gradebook &amp; Marks Management</h2>
+              <p class="view-desc">Record exam scores and coursework marks with automatic percentage, letter grade, and GPA calculation.</p>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btnSaveGradebook">
+                <i class="fa-solid fa-check-double"></i> Commit Grades
+              </button>
+            </div>
+          </div>
+
+          <div class="attendance-controls-card">
+            <div class="att-control-item">
+              <label>Subject Course:</label>
+              <select id="gradebookSubjectSelect">
+                <option value="Advanced Mathematics">Advanced Mathematics / Calculus</option>
+                <option value="Literature & Composition">Literature &amp; Composition</option>
+                <option value="AP Chemistry & Lab">AP Chemistry &amp; Lab</option>
+                <option value="World History & Governance">World History &amp; Governance</option>
+                <option value="Computer Science & Robotics">Computer Science &amp; Robotics</option>
+              </select>
+            </div>
+            <div class="att-control-item">
+              <label>Grading Term:</label>
+              <select id="gradebookTermSelect">
+                <option value="Term 1 - Midterm">Term 1 - Midterm</option>
+                <option value="Term 1 - Final">Term 1 - Final Exam</option>
+                <option value="Term 2 - Midterm">Term 2 - Midterm</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Coursework (40%)</th>
+                    <th>Exam Score (60%)</th>
+                    <th>Total %</th>
+                    <th>Letter Grade</th>
+                    <th>Grade Points</th>
+                  </tr>
+                </thead>
+                <tbody id="gradebookTableBody">
+                  <!-- Injected via JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 6: FINANCE & TUITION BILLING ================= -->
+        <section class="sms-view-panel" id="view-finance">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title">Tuition &amp; Fee Management</h2>
+              <p class="view-desc">Track student billing records, fee balances, and record payments with digital invoice receipts.</p>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn btn-gold btn-sm" id="btnGenerateInvoices">
+                <i class="fa-solid fa-receipt"></i> Issue New Term Invoices
+              </button>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-header-bar">
+              <div class="table-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="financeSearchInput" placeholder="Search by student name or invoice number..." />
+              </div>
+              <div class="table-filter">
+                <select id="financeStatusFilter">
+                  <option value="all">All Invoice Statuses</option>
+                  <option value="Paid">Paid</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Overdue">Overdue</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Invoice ID</th>
+                    <th>Student Name</th>
+                    <th>Fee Description</th>
+                    <th>Due Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="financeTableBody">
+                  <!-- Injected via JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 7: STUDENT & PARENT PORTAL ================= -->
+        <section class="sms-view-panel" id="view-studentPortal">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title">Student &amp; Parent Academic Portal</h2>
+              <p class="view-desc">Personalized student dashboard with digital ID card, GPA summary, timetable, and fee invoices.</p>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">
+                <i class="fa-solid fa-print"></i> Print Report Card
+              </button>
+            </div>
+          </div>
+
+          <div class="student-portal-grid">
+            <!-- Digital ID Card -->
+            <div class="id-card-wrap">
+              <div class="student-id-card">
+                <div class="id-card-header">
+                  <div class="id-crest"><i class="fa-solid fa-landmark"></i></div>
+                  <div>
+                    <h4>WALKER ACADEMY</h4>
+                    <span>STUDENT IDENTIFICATION CARD</span>
+                  </div>
+                </div>
+                <div class="id-card-body">
+                  <div class="id-photo">
+                    <i class="fa-solid fa-user-graduate"></i>
+                  </div>
+                  <div class="id-details">
+                    <h3 id="idCardStudentName">Alexander Hamilton</h3>
+                    <p><strong>Student ID:</strong> <span id="idCardStudentId">STU-2025-0104</span></p>
+                    <p><strong>Grade Level:</strong> Grade 9 (Freshman)</p>
+                    <p><strong>Term:</strong> Academic Year 2025–2026</p>
+                    <p><strong>Guardian:</strong> Patricia Hamilton</p>
+                  </div>
+                </div>
+                <div class="id-card-footer">
+                  <span class="id-barcode">||| | |||| || ||||| || |||</span>
+                  <span class="badge-status-pill success">Active Enrolled</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Student KPI Summary -->
+            <div class="student-stats-column">
+              <div class="student-kpi-row">
+                <div class="mini-kpi">
+                  <span>Cumulative GPA</span>
+                  <h3>3.88</h3>
+                  <small class="text-gold">Honors Standing</small>
+                </div>
+                <div class="mini-kpi">
+                  <span>Term Attendance</span>
+                  <h3>98.2%</h3>
+                  <small class="text-success">Excellent</small>
+                </div>
+                <div class="mini-kpi">
+                  <span>Tuition Balance</span>
+                  <h3>$0.00</h3>
+                  <small class="text-success">Paid in Full</small>
+                </div>
+              </div>
+
+              <!-- Timetable Schedule -->
+              <div class="timetable-card">
+                <h4><i class="fa-regular fa-calendar-days text-gold"></i> Daily Class Timetable</h4>
+                <ul class="timetable-list">
+                  <li>
+                    <span class="time-col">08:30 – 09:45</span>
+                    <strong class="subject-col">AP Calculus &amp; Advanced Functions</strong>
+                    <span class="room-col">Room 204 &bull; Dr. Patel</span>
+                  </li>
+                  <li>
+                    <span class="time-col">10:00 – 11:15</span>
+                    <strong class="subject-col">Literature &amp; Global Classics</strong>
+                    <span class="room-col">Room 118 &bull; Mrs. Davis</span>
+                  </li>
+                  <li>
+                    <span class="time-col">11:30 – 12:45</span>
+                    <strong class="subject-col">AP Chemistry &amp; Laboratory</strong>
+                    <span class="room-col">Science Lab 3 &bull; Dr. Vance</span>
+                  </li>
+                  <li>
+                    <span class="time-col">13:30 – 14:45</span>
+                    <strong class="subject-col">World History &amp; Political Philosophy</strong>
+                    <span class="room-col">Room 302 &bull; Mr. Higgins</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
     </div>
-  </section>
+  </div>
 
-  <!-- For Schools & Institutions Section -->
-  <section class="section for-schools-section" id="for-schools">
-    <div class="container">
-      <div class="for-schools-box">
-        <div class="for-schools-content">
-          <span class="section-tag-light">FOR SCHOOL ADMINISTRATORS</span>
-          <h2 class="for-schools-title">Empower Your Admissions Directorate</h2>
-          <p class="for-schools-desc">
-            Join hundreds of premier independent, parochial, and preparatory schools using AdmissionHub. Modernize your enrollment funnel, reach diverse applicant pools, and eliminate paper applications with automated screening workflows.
-          </p>
-          <div class="for-schools-features">
-            <div class="school-feat"><i class="fa-solid fa-bolt"></i> Streamlined digital application processing</div>
-            <div class="school-feat"><i class="fa-solid fa-chart-line"></i> Real-time enrollment analytics & reporting</div>
-            <div class="school-feat"><i class="fa-solid fa-network-wired"></i> Seamless CRM and SIS integration (Blackbaud, Veracross)</div>
-          </div>
-          <div class="for-schools-action">
-            <button type="button" class="btn btn-gold btn-lg" id="openSchoolPartnerModal">
-              <i class="fa-solid fa-plus-circle"></i> Register Your Institution
-            </button>
-          </div>
-        </div>
-        <div class="for-schools-card">
-          <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
-          <blockquote class="partner-quote">
-            "Switching to the Universal Admissions Platform increased our qualified applicant volume by 42% while cutting review processing time in half."
-          </blockquote>
-          <div class="partner-author">
-            <strong>Marcus Vance</strong>
-            <span>Dean of Admissions, Oakridge International</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- ==========================================================================
+       MODALS & DIALOGS
+       ========================================================================== -->
 
-  <!-- FAQ Section -->
-  <section class="section faq-section" id="faq">
-    <div class="container">
-      <div class="section-header text-center">
-        <span class="section-tag">FREQUENT QUESTIONS</span>
-        <h2 class="section-title">Frequently Asked Questions</h2>
-        <p class="section-subtitle">Learn more about the universal application process, participating schools, and admission timelines.</p>
-      </div>
-
-      <div class="faq-container">
-        <!-- FAQ 1 -->
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
-            <span>Can I apply to multiple schools with a single application?</span>
-            <i class="fa-solid fa-chevron-down faq-chevron"></i>
-          </button>
-          <div class="faq-answer">
-            <p>Yes! AdmissionHub is built on the Common Application model. You fill out your student and parent profile once, and you can select one or several partner schools to receive your packet simultaneously.</p>
-          </div>
-        </div>
-
-        <!-- FAQ 2 -->
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
-            <span>What if my target school is not currently listed in the directory?</span>
-            <i class="fa-solid fa-chevron-down faq-chevron"></i>
-          </button>
-          <div class="faq-answer">
-            <p>You can still submit your application! In the target school dropdown, select <em>"Other / Custom School"</em> and type in the school's name and city. Our admissions routing system will package and securely deliver your application to their admissions office.</p>
-          </div>
-        </div>
-
-        <!-- FAQ 3 -->
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
-            <span>How does financial aid and scholarship evaluation work?</span>
-            <i class="fa-solid fa-chevron-down faq-chevron"></i>
-          </button>
-          <div class="faq-answer">
-            <p>When you check the tuition assistance checkbox on your application, your profile is flagged for financial aid review. Each school's financial aid committee will provide guidance for submitting third-party financial assessments (such as Clarity or SSS).</p>
-          </div>
-        </div>
-
-        <!-- FAQ 4 -->
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
-            <span>How do schools become accredited partners on AdmissionHub?</span>
-            <i class="fa-solid fa-chevron-down faq-chevron"></i>
-          </button>
-          <div class="faq-answer">
-            <p>Schools can register directly through our portal by clicking <em>"Register Your Institution"</em>. Our team verifies accreditation (NAIS, Cognia, regional accrediting bodies) and sets up your digital admissions pipeline within 2 business days.</p>
-          </div>
-        </div>
-
-        <!-- FAQ 5 -->
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
-            <span>Is my family's personal data secure?</span>
-            <i class="fa-solid fa-chevron-down faq-chevron"></i>
-          </button>
-          <div class="faq-answer">
-            <p>Yes. All personal information and academic records are protected under FERPA and COPPA compliance standards using military-grade 256-bit SSL encryption. We never sell or share student data with unauthorized third parties.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer-grid">
-      <div class="footer-col brand-col">
-        <div class="footer-logo">
-          <i class="fa-solid fa-landmark"></i>
-          <span>ADMISSION<span class="text-gold">HUB</span></span>
-        </div>
-        <p class="footer-mission">
-          The standardized universal admissions portal connecting students and families to top-tier K–12, preparatory, and international schools worldwide.
-        </p>
-        <div class="social-links">
-          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="#" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
-          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        </div>
-      </div>
-
-      <div class="footer-col">
-        <h4 class="footer-title">For Families</h4>
-        <ul class="footer-links">
-          <li><a href="#schools">School Directory</a></li>
-          <li><a href="#how-it-works">How It Works</a></li>
-          <li><a href="#apply">Universal Application</a></li>
-          <li><a href="#track">Application Status Tracker</a></li>
-          <li><a href="#faq">Admissions FAQ</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4 class="footer-title">For Institutions</h4>
-        <ul class="footer-links">
-          <li><a href="#" id="footerListSchool">List Your School</a></li>
-          <li><a href="#">Admissions CRM Integration</a></li>
-          <li><a href="#">Enrollment Analytics</a></li>
-          <li><a href="#">Accreditation Standards</a></li>
-          <li><a href="#">Partner Support</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4 class="footer-title">Platform Support</h4>
-        <div class="footer-contact-info">
-          <p><i class="fa-solid fa-headset"></i> (800) 555-ADMIT (2364)</p>
-          <p><i class="fa-solid fa-envelope"></i> help@admissionhub.org</p>
-          <p><i class="fa-solid fa-shield-halved"></i> FERPA & COPPA Certified</p>
-          <p><i class="fa-regular fa-clock"></i> Mon–Fri: 8:00 AM – 8:00 PM EST</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <div class="container footer-bottom-flex">
-        <p>&copy; 2025 AdmissionHub Network. All rights reserved.</p>
-        <div class="footer-legal">
-          <a href="#">Privacy Policy</a>
-          <span>&bull;</span>
-          <a href="#">Terms of Service</a>
-          <span>&bull;</span>
-          <a href="#">Student Data Security</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Universal Application Confirmation Modal -->
+  <!-- 1. Universal Application Confirmation Modal -->
   <div class="modal-backdrop" id="confirmationModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-window">
       <button class="modal-close" id="modalCloseBtn" aria-label="Close dialog">&times;</button>
@@ -735,7 +1343,7 @@
       </div>
       <h3 class="modal-title" id="modalTitle">Universal Application Submitted!</h3>
       <p class="modal-text">
-        Your standardized application has been registered in the AdmissionHub network and transmitted to the admissions offices of your selected institutions.
+        Your application has been registered in the AdmissionHub network and routed directly into the designated school's SMS admissions review pipeline.
       </p>
 
       <div class="modal-details-box">
@@ -762,19 +1370,19 @@
       </div>
 
       <div class="modal-instructions">
-        <p><i class="fa-solid fa-bell"></i> Save your Reference ID. You can enter it in the <strong>Track Status</strong> section on this page anytime to view real-time admissions updates.</p>
+        <p><i class="fa-solid fa-bell"></i> Application logged in the school's SMS. You can track this application in the status tracker or launch the SMS Console to observe administrative review.</p>
       </div>
 
       <div class="modal-actions">
         <button type="button" class="btn btn-primary" id="modalOkBtn">Done</button>
-        <button type="button" class="btn btn-secondary" onclick="window.print()">
-          <i class="fa-solid fa-print"></i> Print Confirmation
+        <button type="button" class="btn btn-gold" id="modalOpenSmsReviewBtn">
+          <i class="fa-solid fa-gauge-high"></i> View in SMS Admissions Queue
         </button>
       </div>
     </div>
   </div>
 
-  <!-- "List Your School" Partner Registration Modal -->
+  <!-- 2. "List Your School" Partner Registration Modal -->
   <div class="modal-backdrop" id="schoolPartnerModal" role="dialog" aria-modal="true" aria-labelledby="partnerModalTitle">
     <div class="modal-window">
       <button class="modal-close" id="partnerModalCloseBtn" aria-label="Close dialog">&times;</button>
@@ -783,7 +1391,7 @@
       </div>
       <h3 class="modal-title" id="partnerModalTitle">Register Your School</h3>
       <p class="modal-text">
-        Join over 500+ independent, private, and preparatory academies on AdmissionHub. Start receiving standardized digital applications.
+        Join over 500+ independent academies on AdmissionHub SMS. Activate your universal admissions funnel and deploy the complete School Management System.
       </p>
 
       <form id="partnerRegisterForm" class="partner-form">
@@ -793,7 +1401,7 @@
         </div>
         <div class="form-row-2">
           <div class="input-field">
-            <label for="partnerLocation">City & State <span class="required">*</span></label>
+            <label for="partnerLocation">City &amp; State <span class="required">*</span></label>
             <input type="text" id="partnerLocation" placeholder="e.g. Austin, TX" required />
           </div>
           <div class="input-field">
@@ -819,6 +1427,67 @@
       </form>
     </div>
   </div>
+
+  <!-- 3. Add Student Modal (Inside SMS) -->
+  <div class="modal-backdrop" id="addStudentModal" role="dialog" aria-modal="true" aria-labelledby="addStudentModalTitle">
+    <div class="modal-window">
+      <button class="modal-close" id="addStudentCloseBtn" aria-label="Close dialog">&times;</button>
+      <div class="modal-icon-wrap icon-gold">
+        <i class="fa-solid fa-user-plus"></i>
+      </div>
+      <h3 class="modal-title" id="addStudentModalTitle">Enroll New Student</h3>
+      <p class="modal-text">Directly register a student into the SIS directory and generate an official Student ID.</p>
+
+      <form id="addStudentForm" class="partner-form">
+        <div class="form-row-2">
+          <div class="input-field">
+            <label for="newStudentFirstName">First Name <span class="required">*</span></label>
+            <input type="text" id="newStudentFirstName" required />
+          </div>
+          <div class="input-field">
+            <label for="newStudentLastName">Last Name <span class="required">*</span></label>
+            <input type="text" id="newStudentLastName" required />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="input-field">
+            <label for="newStudentGrade">Grade Level <span class="required">*</span></label>
+            <select id="newStudentGrade" required>
+              <option value="Kindergarten">Kindergarten</option>
+              <option value="Grade 1">Grade 1</option>
+              <option value="Grade 6">Grade 6</option>
+              <option value="Grade 9" selected>Grade 9 (Freshman)</option>
+              <option value="Grade 10">Grade 10 (Sophomore)</option>
+              <option value="Grade 11">Grade 11 (Junior)</option>
+              <option value="Grade 12">Grade 12 (Senior)</option>
+            </select>
+          </div>
+          <div class="input-field">
+            <label for="newStudentSection">Assigned Section <span class="required">*</span></label>
+            <input type="text" id="newStudentSection" value="Section A" required />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="input-field">
+            <label for="newStudentGuardian">Guardian Name <span class="required">*</span></label>
+            <input type="text" id="newStudentGuardian" required />
+          </div>
+          <div class="input-field">
+            <label for="newStudentPhone">Guardian Phone <span class="required">*</span></label>
+            <input type="tel" id="newStudentPhone" required />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-block">
+            <i class="fa-solid fa-check"></i> Complete Student Enrollment
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
 
   <!-- JavaScript -->
   <script src="js/script.js"></script>

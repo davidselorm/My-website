@@ -1,31 +1,41 @@
-# AdmissionHub - Universal School Admissions Platform
+# AdmissionHub & School Management System (SMS)
 
-A centralized, accessible, and responsive multi-school admissions platform (the "Common Application" for K–12, preparatory, and international schools). Built for families to discover institutions and apply through a unified portal, and for schools to streamline digital admissions.
+A unified educational operating ecosystem combining a **Universal Admissions Portal** (the "Common Application" for K–12 and preparatory institutions) with a full-featured **School Management System (SMS / SIS)** for administrators, teachers, students, and parents.
 
-![AdmissionHub Platform](https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80)
+![AdmissionHub SMS Platform](https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80)
 
 ---
 
-## Key Features
+## Key Modules & Capabilities
 
-### 1. For Families & Students
-- **Universal School Directory**:
-  - Filter schools by division (*Lower School K–5*, *Middle School 6–8*, *Upper School 9–12*, *STEM*, *Visual & Performing Arts*, *Boarding Academies*).
-  - Real-time search by school name, city, or curriculum keywords.
-  - **"Apply to This School"** quick action that automatically scrolls and pre-selects that institution in the form.
-- **Universal Standardized Application**:
-  - One unified application to apply to any partner school or enter custom unlisted institutions.
-  - Optional multi-school selection for concurrent dual submission.
-  - Client-side validation, error handling, and animated submission status.
-  - Generates a unique Application Reference ID (`ADM-2025-XXXX`) with a printable confirmation receipt.
-- **Live Application Status Tracker**:
-  - Enter your Reference ID or email anytime to track your application milestones (*Application Received &rarr; Records Review &rarr; Family Interview &rarr; Admission Decision*).
-  - Stores submissions in local storage so tracking works immediately out-of-the-box.
+### 1. Public Admissions & School Explorer
+- **Universal Directory & Live Search**: Filter partner institutions by division (Lower, Middle, Upper), STEM, Arts, or Boarding.
+- **Universal Standardized Application**: One form to apply to any partner school or enter custom institutions.
+- **Live Status Tracker**: Real-time progress tracker using unique Application Reference IDs (`ADM-2025-XXXX`).
 
-### 2. For Schools & Admissions Offices
-- **Partner School Onboarding**: Dedicated "List Your School" registration modal for headmasters and admissions officers.
-- **Standardized Data Model**: Clean, structured application pipelines eliminating disparate paper forms.
-- **Privacy & Security**: Built with FERPA and COPPA standards in mind with 256-bit SSL encryption.
+### 2. School Management System (SMS Console)
+Launch the operational dashboard anytime by clicking **"Launch SMS Console"** or **"SMS Portal"** in the top navigation bar.
+
+- **Admissions-to-SIS Pipeline (The Bridge)**:
+  - Public applications immediately flow into the Admin Review Queue.
+  - Admissions teams can review documents and click **"Approve & Enroll"** to automatically assign a formal Student ID (`STU-2025-XXXX`) and transfer the student into the active SIS directory.
+- **Executive Overview Dashboard**:
+  - Live KPI metrics: Active Enrolled Students, Pending Admissions, Today's Attendance %, Tuition Collected.
+  - Division distribution bars and real-time audit activity feed.
+- **Student Information System (SIS Directory)**:
+  - Searchable student directory with grade filters, contact details, attendance rates, and cumulative GPAs.
+  - Direct "Add New Student" registration modal.
+- **Daily Classroom Attendance Taker**:
+  - Interactive 3-way attendance toggles: **Present (P)**, **Absent (A)**, and **Excused (E)**.
+  - Automatic calculation of daily attendance percentages.
+- **Digital Gradebook**:
+  - Subject course selector, midterm & final exam score inputs with real-time percentage, letter grade (A, B, C), and GPA calculation.
+- **Tuition & Billing Module**:
+  - Student billing records with invoice status badges (`Paid`, `Pending`, `Overdue`) and 1-click payment recording.
+- **Student & Parent Portal**:
+  - Digital Student ID card with barcode and crest, term attendance, GPA summary, and daily classroom timetable.
+- **Role Switcher**:
+  - Toggle between **Administrator / Principal**, **Teacher / Faculty**, and **Student / Parent View**.
 
 ---
 
@@ -33,51 +43,37 @@ A centralized, accessible, and responsive multi-school admissions platform (the 
 
 ```text
 website.admission/
-├── index.html              # Main multi-school portal & application system
+├── index.html              # Unified Public Portal + School Management Console (SMS)
 ├── css/
-│   └── styles.css          # Design system, directory filters, tracker & responsive rules
+│   └── styles.css          # Design system, directory, SMS dashboard & responsive styles
 ├── js/
-│   └── script.js           # Dynamic catalog, search & filtering, form storage, tracker & modals
+│   └── script.js           # Admissions engine, SMS data store, attendance, gradebook & billing
 └── README.md               # Documentation & deployment guide
 ```
 
 ---
 
-## Quick Start (Running Locally)
+## Running Locally
 
-You can run this project locally with any simple HTTP static server:
+You can preview the project with any simple HTTP server:
 
-### Option A: VS Code Live Server
-1. Open the project folder in VS Code.
-2. Right-click `index.html` and click **"Open with Live Server"**.
-
-### Option B: Python Simple Server
-In your terminal, navigate to the project directory and run:
 ```bash
+# Using Python
 python -m http.server 8000
 ```
-Then visit [http://localhost:8000](http://localhost:8000).
+Then visit [http://localhost:8000](http://localhost:8000) in your browser.
 
 ---
 
-## Deploying to GitHub Pages
+## Hosting on GitHub Pages
 
-1. In your GitHub repository (`davidselorm/website.admission`), navigate to **Settings**.
-2. Select **Pages** from the sidebar.
-3. Under **Build and deployment**:
-   - **Source**: Deploy from a branch
-   - **Branch**: `main` / `/(root)`
-4. Click **Save**. Your site will be live at:
+1. Navigate to your repository settings on GitHub: `https://github.com/davidselorm/website.admission`.
+2. Go to **Settings** &rarr; **Pages**.
+3. Under **Build and deployment**, set **Source** to `Deploy from a branch`, choose branch `main` and folder `/(root)`.
+4. Click **Save**. The website will be live at:
    `https://davidselorm.github.io/website.admission/`
 
 ---
 
-## Customization & Backend Integration
-
-- **Adding / Modifying Partner Schools**: Edit the `SCHOOLS_DATA` array in `js/script.js` or connect it to a REST/GraphQL API.
-- **Connecting a Live Database**: Replace the `localStorage` simulation in `js/script.js` with your backend endpoint (Firebase, Supabase, Node/Express, Django, or Formspree).
-
----
-
 ## License
-&copy; 2025 AdmissionHub Network. All rights reserved.
+&copy; 2025 AdmissionHub & SMS Network. All rights reserved.
