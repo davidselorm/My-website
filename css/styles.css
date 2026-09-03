@@ -1,10 +1,10 @@
 /* ==========================================================================
-   WALKER ACADEMY - MODERN ADMISSION PORTAL STYLESHEET
-   Design System: Collegiate Prestige & Modern Responsive Accessibility
+   ADMISSIONHUB - UNIVERSAL SCHOOL ADMISSIONS PLATFORM STYLESHEET
+   A scalable, accessible design system for students, parents, and schools.
    ========================================================================== */
 
 :root {
-  /* Brand Palette */
+  /* Brand Colors */
   --primary: #0a2540;
   --primary-light: #173b61;
   --primary-dark: #061626;
@@ -16,6 +16,7 @@
   --bg-body: #f8fafc;
   --bg-white: #ffffff;
   --bg-light-blue: #f0f4f9;
+  --bg-card-hover: #f1f5f9;
   --bg-dark-footer: #061523;
   --text-main: #1e293b;
   --text-muted: #64748b;
@@ -23,15 +24,16 @@
   --border-light: #e2e8f0;
   --border-focus: #c59b27;
 
-  /* Semantic Feedback */
+  /* Feedback */
   --color-success: #10b981;
+  --color-warning: #f59e0b;
   --color-error: #ef4444;
 
   /* Typography */
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Layout & Shadows */
+  /* Dimensions & Shadows */
   --container-max-width: 1200px;
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -47,7 +49,7 @@
 }
 
 /* ==========================================================================
-   CSS Reset & Base Rules
+   Base & Reset
    ========================================================================== */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -99,15 +101,23 @@ button, input, select, textarea {
   padding-right: 1.5rem;
 }
 
+.text-gold {
+  color: var(--accent-gold);
+}
+
+.text-right {
+  text-align: right;
+}
+
 /* ==========================================================================
-   Typography & Common Components
+   Section Layouts & Headings
    ========================================================================== */
 .section {
-  padding: 6rem 0;
+  padding: 5.5rem 0;
 }
 
 .section-header {
-  margin-bottom: 3.5rem;
+  margin-bottom: 3.25rem;
 }
 
 .section-header.text-center {
@@ -127,20 +137,20 @@ button, input, select, textarea {
   background-color: rgba(197, 155, 39, 0.12);
   padding: 0.35rem 1rem;
   border-radius: var(--radius-full);
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
 }
 
 .section-title {
   font-family: var(--font-serif);
-  font-size: 2.5rem;
+  font-size: 2.45rem;
   font-weight: 700;
   color: var(--primary);
   line-height: 1.25;
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
 }
 
 .section-subtitle {
-  font-size: 1.125rem;
+  font-size: 1.1rem;
   color: var(--text-muted);
   max-width: 680px;
 }
@@ -161,8 +171,8 @@ button, input, select, textarea {
 }
 
 .btn-lg {
-  padding: 1.05rem 2.2rem;
-  font-size: 1.0625rem;
+  padding: 1rem 2.1rem;
+  font-size: 1.05rem;
 }
 
 .btn-block {
@@ -207,25 +217,14 @@ button, input, select, textarea {
   box-shadow: 0 6px 20px rgba(197, 155, 39, 0.5);
 }
 
-.btn-outline-white {
-  background: transparent;
-  color: #ffffff;
-  border: 2px solid #ffffff;
-}
-
-.btn-outline-white:hover {
-  background-color: #ffffff;
-  color: var(--primary);
-}
-
 /* ==========================================================================
-   Announcement Top Bar
+   Top Announcement Bar
    ========================================================================== */
 .top-bar {
   background-color: var(--primary-dark);
   color: #e2e8f0;
-  font-size: 0.84rem;
-  padding: 0.6rem 0;
+  font-size: 0.82rem;
+  padding: 0.55rem 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -255,7 +254,7 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   Navigation Bar
+   Navbar
    ========================================================================== */
 .navbar {
   position: sticky;
@@ -284,19 +283,19 @@ button, input, select, textarea {
 .brand-logo {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.85rem;
 }
 
 .crest-icon {
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--accent-gold);
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   box-shadow: 0 4px 10px rgba(10, 37, 64, 0.2);
   border: 1px solid rgba(197, 155, 39, 0.3);
 }
@@ -310,15 +309,15 @@ button, input, select, textarea {
   font-family: var(--font-serif);
   font-size: 1.35rem;
   font-weight: 800;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: var(--primary);
   line-height: 1.1;
 }
 
 .brand-subtitle {
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   color: var(--accent-gold);
   margin-top: 2px;
 }
@@ -326,11 +325,11 @@ button, input, select, textarea {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 1.75rem;
+  gap: 1.5rem;
 }
 
 .nav-link {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 600;
   color: var(--text-main);
   position: relative;
@@ -360,12 +359,12 @@ button, input, select, textarea {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.65rem 1.35rem;
+  padding: 0.6rem 1.25rem;
   border-radius: var(--radius-full);
   background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-hover) 100%);
   color: var(--primary-dark);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   box-shadow: 0 3px 10px rgba(197, 155, 39, 0.3);
 }
 
@@ -393,17 +392,17 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   Hero Section
+   Hero Section & Search Box
    ========================================================================== */
 .hero {
   position: relative;
-  min-height: 85vh;
+  min-height: 90vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   background: linear-gradient(145deg, #061626 0%, #0a2540 50%, #103355 100%);
   color: #ffffff;
-  padding: 6rem 0 7rem;
+  padding: 5.5rem 0 7rem;
   overflow: hidden;
 }
 
@@ -414,8 +413,8 @@ button, input, select, textarea {
   width: 100%;
   height: 100%;
   background-image: 
-    radial-gradient(circle at 80% 20%, rgba(197, 155, 39, 0.15) 0%, transparent 40%),
-    radial-gradient(circle at 10% 80%, rgba(23, 59, 97, 0.5) 0%, transparent 50%),
+    radial-gradient(circle at 85% 15%, rgba(197, 155, 39, 0.16) 0%, transparent 40%),
+    radial-gradient(circle at 10% 85%, rgba(23, 59, 97, 0.6) 0%, transparent 50%),
     linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
@@ -428,21 +427,21 @@ button, input, select, textarea {
 }
 
 .hero-content {
-  max-width: 820px;
+  max-width: 860px;
 }
 
 .hero-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(197, 155, 39, 0.16);
+  background: rgba(197, 155, 39, 0.18);
   border: 1px solid rgba(197, 155, 39, 0.4);
   color: var(--accent-gold-light);
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-weight: 600;
   padding: 0.45rem 1.15rem;
   border-radius: var(--radius-full);
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.5rem;
 }
 
 .hero-title {
@@ -450,7 +449,7 @@ button, input, select, textarea {
   font-size: 3.75rem;
   font-weight: 800;
   line-height: 1.15;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.35rem;
   letter-spacing: -0.01em;
 }
 
@@ -461,11 +460,52 @@ button, input, select, textarea {
 }
 
 .hero-description {
-  font-size: 1.25rem;
+  font-size: 1.18rem;
   line-height: 1.7;
   color: #cbd5e1;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
+  max-width: 720px;
+}
+
+/* Hero Search Box */
+.hero-search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-lg);
+  padding: 0.6rem;
   max-width: 680px;
+  margin-bottom: 2.25rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  padding-left: 0.85rem;
+}
+
+.search-input-wrap i {
+  color: var(--accent-gold);
+  font-size: 1.1rem;
+}
+
+.search-input-wrap input {
+  width: 100%;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 0.98rem;
+  outline: none;
+}
+
+.search-input-wrap input::placeholder {
+  color: #cbd5e1;
 }
 
 .hero-actions {
@@ -502,7 +542,7 @@ button, input, select, textarea {
 
 .stat-number {
   font-family: var(--font-serif);
-  font-size: 2.25rem;
+  font-size: 2.15rem;
   font-weight: 800;
   color: var(--accent-gold-light);
   line-height: 1;
@@ -510,244 +550,15 @@ button, input, select, textarea {
 }
 
 .stat-label {
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   color: #94a3b8;
   font-weight: 500;
 }
 
 /* ==========================================================================
-   About Section
+   How It Works Section
    ========================================================================== */
-.about-section {
-  background-color: #ffffff;
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 4rem;
-  align-items: center;
-}
-
-.about-text-column h3 {
-  font-family: var(--font-serif);
-  font-size: 1.85rem;
-  color: var(--primary);
-  margin-bottom: 1.25rem;
-  line-height: 1.3;
-}
-
-.about-text-column > p {
-  color: var(--text-muted);
-  font-size: 1.05rem;
-  margin-bottom: 1.25rem;
-}
-
-.about-pillars {
-  margin-top: 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.pillar-item {
-  display: flex;
-  gap: 1.25rem;
-  align-items: flex-start;
-}
-
-.pillar-icon {
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
-  border-radius: var(--radius-md);
-  background-color: var(--bg-light-blue);
-  color: var(--primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
-}
-
-.pillar-item h4 {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--primary);
-  margin-bottom: 0.25rem;
-}
-
-.pillar-item p {
-  font-size: 0.95rem;
-  color: var(--text-muted);
-  margin: 0;
-}
-
-/* Headmaster Card */
-.headmaster-card {
-  background: linear-gradient(145deg, #0a2540 0%, #173b61 100%);
-  color: #ffffff;
-  padding: 3rem 2.5rem;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-xl);
-  position: relative;
-  border: 1px solid rgba(197, 155, 39, 0.25);
-}
-
-.headmaster-badge {
-  font-size: 2.5rem;
-  color: var(--accent-gold);
-  line-height: 1;
-  margin-bottom: 1.5rem;
-  opacity: 0.8;
-}
-
-.headmaster-quote {
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  font-style: italic;
-  line-height: 1.6;
-  margin-bottom: 2rem;
-  color: #e2e8f0;
-}
-
-.headmaster-signature strong {
-  display: block;
-  font-size: 1.15rem;
-  color: var(--accent-gold-light);
-}
-
-.headmaster-signature span {
-  font-size: 0.875rem;
-  color: #94a3b8;
-}
-
-.accreditations {
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  font-size: 0.8125rem;
-  color: #cbd5e1;
-}
-
-.accreditations i {
-  color: var(--accent-gold);
-  margin-right: 0.35rem;
-}
-
-/* ==========================================================================
-   Academics Section
-   ========================================================================== */
-.academics-section {
-  background-color: var(--bg-body);
-}
-
-.division-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-}
-
-.division-card {
-  background-color: var(--bg-white);
-  border-radius: var(--radius-lg);
-  padding: 2.5rem 2rem;
-  border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-sm);
-  transition: var(--transition);
-  display: flex;
-  flex-direction: column;
-}
-
-.division-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-lg);
-  border-color: rgba(10, 37, 64, 0.2);
-}
-
-.division-card.featured {
-  border: 2px solid var(--accent-gold);
-  box-shadow: var(--shadow-md);
-  position: relative;
-}
-
-.division-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.5rem;
-}
-
-.division-badge {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  background-color: var(--bg-light-blue);
-  color: var(--primary);
-  padding: 0.3rem 0.85rem;
-  border-radius: var(--radius-full);
-}
-
-.division-badge.gold {
-  background-color: rgba(197, 155, 39, 0.18);
-  color: #8c6a0d;
-}
-
-.division-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background-color: var(--bg-light-blue);
-  color: var(--primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.2rem;
-}
-
-.division-title {
-  font-family: var(--font-serif);
-  font-size: 1.75rem;
-  color: var(--primary);
-  margin-bottom: 0.75rem;
-}
-
-.division-desc {
-  font-size: 0.95rem;
-  color: var(--text-muted);
-  line-height: 1.6;
-  margin-bottom: 1.75rem;
-}
-
-.division-features {
-  margin-top: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  border-top: 1px solid var(--border-light);
-  padding-top: 1.25rem;
-}
-
-.division-features li {
-  font-size: 0.9rem;
-  color: var(--text-main);
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.division-features i {
-  color: var(--accent-gold);
-  font-size: 0.95rem;
-}
-
-/* ==========================================================================
-   Admissions Roadmap / Timeline
-   ========================================================================== */
-.roadmap-section {
+.how-section {
   background-color: #ffffff;
 }
 
@@ -766,18 +577,18 @@ button, input, select, textarea {
 }
 
 .step-counter {
-  width: 58px;
-  height: 58px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   background-color: var(--primary);
   color: var(--accent-gold-light);
   font-family: var(--font-serif);
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 1.5rem;
+  margin: 0 auto 1.35rem;
   box-shadow: 0 4px 12px rgba(10, 37, 64, 0.25);
   border: 3px solid #ffffff;
   outline: 2px solid var(--accent-gold);
@@ -797,90 +608,252 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   Tuition & Financial Aid
+   School Directory & Explorer
    ========================================================================== */
-.tuition-section {
+.schools-section {
   background-color: var(--bg-body);
 }
 
-.tuition-box {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-  border-radius: var(--radius-lg);
-  padding: 3.5rem;
-  color: #ffffff;
-  display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
-  gap: 3.5rem;
-  align-items: center;
-  box-shadow: var(--shadow-xl);
-}
-
-.section-tag-light {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent-gold-light);
-  margin-bottom: 0.75rem;
-}
-
-.tuition-title {
-  font-family: var(--font-serif);
-  font-size: 2.25rem;
-  line-height: 1.25;
-  margin-bottom: 1rem;
-}
-
-.tuition-desc {
-  font-size: 1.05rem;
-  color: #e2e8f0;
-  line-height: 1.65;
-  margin-bottom: 1.75rem;
-}
-
-.tuition-perks {
+.directory-controls {
+  margin-bottom: 2.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 1.5rem;
 }
 
-.tuition-perks .perk {
+.search-bar-wrapper {
+  position: relative;
+  max-width: 650px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.search-bar-wrapper i {
+  position: absolute;
+  top: 50%;
+  left: 1.25rem;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  font-size: 1.1rem;
+}
+
+.search-bar-wrapper input {
+  width: 100%;
+  padding: 0.95rem 3rem 0.95rem 3.1rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-light);
+  background-color: #ffffff;
+  box-shadow: var(--shadow-sm);
+  outline: none;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.search-bar-wrapper input:focus {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 4px rgba(197, 155, 39, 0.18);
+}
+
+.clear-btn {
+  position: absolute;
+  top: 50%;
+  right: 1.25rem;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  color: var(--text-light);
+  cursor: pointer;
+  display: none;
+}
+
+.clear-btn:hover {
+  color: var(--text-main);
+}
+
+.filter-pills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.filter-pill {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  padding: 0.55rem 1.25rem;
+  border-radius: var(--radius-full);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-pill:hover {
+  background-color: var(--bg-light-blue);
+  color: var(--primary);
+  border-color: #cbd5e1;
+}
+
+.filter-pill.active {
+  background-color: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Schools Grid */
+.schools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.school-card {
+  background-color: #ffffff;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+}
+
+.school-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(10, 37, 64, 0.2);
+}
+
+.school-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+
+.school-icon-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--bg-light-blue);
+  color: var(--primary);
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  font-size: 0.95rem;
-  color: #f1f5f9;
+  justify-content: center;
+  font-size: 1.35rem;
+  border: 1px solid #dbeafe;
 }
 
-.tuition-perks i {
+.school-category-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-full);
+  background-color: rgba(197, 155, 39, 0.15);
+  color: #8c6a0d;
+}
+
+.school-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--primary);
+  line-height: 1.25;
+  margin-bottom: 0.5rem;
+}
+
+.school-location {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.school-location i {
   color: var(--accent-gold);
 }
 
-.tuition-cta-card {
-  background-color: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: var(--radius-md);
-  padding: 2rem;
-  text-align: center;
-  backdrop-filter: blur(8px);
+.school-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-light);
 }
 
-.tuition-cta-card h3 {
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  margin-bottom: 0.75rem;
+.spec-badge {
+  font-size: 0.78rem;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
-.tuition-cta-card p {
-  font-size: 0.9rem;
-  color: #cbd5e1;
+.spec-badge i {
+  color: var(--primary-light);
+}
+
+.school-card-desc {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.6;
   margin-bottom: 1.5rem;
-  line-height: 1.5;
+  flex-grow: 1;
+}
+
+.school-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.school-card-actions .btn {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  font-size: 0.88rem;
+}
+
+.no-results {
+  text-align: center;
+  padding: 4rem 1.5rem;
+  background-color: #ffffff;
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--border-light);
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.no-results i {
+  font-size: 3rem;
+  color: var(--text-light);
+  margin-bottom: 1.25rem;
+}
+
+.no-results h3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin-bottom: 0.6rem;
+}
+
+.no-results p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
 }
 
 /* ==========================================================================
-   Admission Form Section
+   Universal Application Form
    ========================================================================== */
 .form-section {
   background: linear-gradient(180deg, #ffffff 0%, var(--bg-body) 100%);
@@ -926,7 +899,7 @@ button, input, select, textarea {
 .form-subtitle {
   font-size: 0.98rem;
   color: #cbd5e1;
-  max-width: 620px;
+  max-width: 640px;
   margin: 0 auto;
   line-height: 1.6;
 }
@@ -945,7 +918,7 @@ button, input, select, textarea {
   font-size: 1.2rem;
   font-weight: 700;
   color: var(--primary);
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.5rem;
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -953,6 +926,12 @@ button, input, select, textarea {
 
 .form-section-heading i {
   color: var(--accent-gold);
+}
+
+.form-section-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 1.35rem;
 }
 
 .form-row-2 {
@@ -1015,6 +994,16 @@ button, input, select, textarea {
   min-height: 110px;
 }
 
+.multi-select-box {
+  min-height: 95px;
+}
+
+.helper-text {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+}
+
 /* Error states */
 .input-field.has-error input,
 .input-field.has-error select,
@@ -1040,7 +1029,7 @@ button, input, select, textarea {
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-  margin: 1.75rem 0 0.5rem;
+  margin: 1.5rem 0 0.5rem;
 }
 
 .checkbox-container input[type="checkbox"] {
@@ -1066,7 +1055,6 @@ button, input, select, textarea {
   margin-top: 2rem;
 }
 
-/* Button Spinner state */
 .btn-spinner {
   display: none;
 }
@@ -1096,6 +1084,311 @@ button, input, select, textarea {
 
 .form-disclaimer i {
   margin-right: 0.35rem;
+}
+
+/* ==========================================================================
+   Live Application Status Tracker
+   ========================================================================== */
+.tracker-section {
+  background-color: #ffffff;
+}
+
+.tracker-card {
+  max-width: 820px;
+  margin: 0 auto;
+  background-color: var(--bg-body);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  padding: 2.75rem;
+  box-shadow: var(--shadow-md);
+}
+
+.tracker-form {
+  margin-bottom: 2rem;
+}
+
+.tracker-input-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-md);
+  padding: 0.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.tracker-input-group i {
+  padding-left: 0.85rem;
+  color: var(--text-light);
+  font-size: 1.15rem;
+}
+
+.tracker-input-group input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  padding: 0.5rem;
+}
+
+.tracker-result {
+  background-color: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  animation: fadeIn 0.3s ease;
+}
+
+.tracker-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: 1.25rem;
+}
+
+.tracker-sub {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-light);
+  display: block;
+}
+
+.tracker-meta h3 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--primary);
+}
+
+.badge-ref {
+  display: inline-block;
+  font-family: monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  background-color: rgba(197, 155, 39, 0.12);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-sm);
+}
+
+.tracker-schools-list {
+  margin-bottom: 2rem;
+}
+
+.tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.tag-pill {
+  font-size: 0.82rem;
+  font-weight: 600;
+  background-color: var(--bg-light-blue);
+  color: var(--primary);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+}
+
+/* Stepper */
+.progress-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.stepper-step {
+  text-align: center;
+  position: relative;
+}
+
+.stepper-step .step-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: var(--bg-body);
+  border: 2px solid #cbd5e1;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.75rem;
+  font-size: 1.1rem;
+  transition: var(--transition);
+}
+
+.stepper-step .step-info strong {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.stepper-step .step-info span {
+  font-size: 0.75rem;
+  color: var(--text-light);
+}
+
+.stepper-step.completed .step-icon {
+  background-color: var(--color-success);
+  border-color: var(--color-success);
+  color: #ffffff;
+}
+
+.stepper-step.completed .step-info strong {
+  color: var(--primary);
+}
+
+.stepper-step.in-progress .step-icon {
+  background-color: var(--primary);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold-light);
+  box-shadow: 0 0 0 4px rgba(197, 155, 39, 0.2);
+}
+
+.stepper-step.in-progress .step-info strong {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.tracker-footer-note {
+  background-color: var(--bg-light-blue);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1.25rem;
+  font-size: 0.88rem;
+  color: var(--primary);
+}
+
+.tracker-footer-note i {
+  color: var(--accent-gold);
+  margin-right: 0.4rem;
+}
+
+.tracker-not-found {
+  background-color: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #be123c;
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-size: 0.95rem;
+  animation: fadeIn 0.3s ease;
+}
+
+.tracker-not-found i {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   For Schools Section
+   ========================================================================== */
+.for-schools-section {
+  background-color: var(--bg-body);
+}
+
+.for-schools-box {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  border-radius: var(--radius-lg);
+  padding: 4rem;
+  color: #ffffff;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 3.5rem;
+  align-items: center;
+  box-shadow: var(--shadow-xl);
+}
+
+.section-tag-light {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-gold-light);
+  margin-bottom: 0.75rem;
+}
+
+.for-schools-title {
+  font-family: var(--font-serif);
+  font-size: 2.35rem;
+  line-height: 1.25;
+  margin-bottom: 1.1rem;
+}
+
+.for-schools-desc {
+  font-size: 1.05rem;
+  color: #e2e8f0;
+  line-height: 1.7;
+  margin-bottom: 1.75rem;
+}
+
+.for-schools-features {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 2.25rem;
+}
+
+.school-feat {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.95rem;
+  color: #f1f5f9;
+}
+
+.school-feat i {
+  color: var(--accent-gold);
+}
+
+.for-schools-card {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2rem;
+  backdrop-filter: blur(8px);
+  position: relative;
+}
+
+.quote-icon {
+  font-size: 2rem;
+  color: var(--accent-gold);
+  line-height: 1;
+  margin-bottom: 1rem;
+  opacity: 0.8;
+}
+
+.partner-quote {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: #f8fafc;
+  margin-bottom: 1.5rem;
+}
+
+.partner-author strong {
+  display: block;
+  font-size: 1.05rem;
+  color: var(--accent-gold-light);
+}
+
+.partner-author span {
+  font-size: 0.85rem;
+  color: #cbd5e1;
 }
 
 /* ==========================================================================
@@ -1168,38 +1461,6 @@ button, input, select, textarea {
   font-size: 0.95rem;
   color: var(--text-muted);
   line-height: 1.65;
-}
-
-/* ==========================================================================
-   Visit Campus Banner
-   ========================================================================== */
-.visit-banner {
-  background: linear-gradient(135deg, #0a2540 0%, #173b61 100%);
-  color: #ffffff;
-  padding: 4.5rem 0;
-  position: relative;
-  overflow: hidden;
-}
-
-.visit-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 3rem;
-  position: relative;
-  z-index: 2;
-}
-
-.visit-text h2 {
-  font-family: var(--font-serif);
-  font-size: 2.25rem;
-  margin-bottom: 0.6rem;
-}
-
-.visit-text p {
-  font-size: 1.1rem;
-  color: #cbd5e1;
-  max-width: 620px;
 }
 
 /* ==========================================================================
@@ -1341,7 +1602,7 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   Confirmation Modal
+   Modals (Confirmation & School Partner)
    ========================================================================== */
 .modal-backdrop {
   position: fixed;
@@ -1368,7 +1629,7 @@ button, input, select, textarea {
 .modal-window {
   background-color: #ffffff;
   border-radius: var(--radius-lg);
-  max-width: 520px;
+  max-width: 540px;
   width: 100%;
   padding: 2.75rem 2.25rem;
   text-align: center;
@@ -1376,6 +1637,8 @@ button, input, select, textarea {
   position: relative;
   transform: scale(0.95);
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  max-height: 90vh;
+  overflow-y: auto;
 }
 
 .modal-backdrop.active .modal-window {
@@ -1399,23 +1662,28 @@ button, input, select, textarea {
 }
 
 .modal-icon-wrap {
-  width: 72px;
-  height: 72px;
+  width: 68px;
+  height: 68px;
   border-radius: 50%;
   background-color: rgba(16, 185, 129, 0.12);
   color: var(--color-success);
-  font-size: 2.5rem;
+  font-size: 2.3rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 1.5rem;
+  margin: 0 auto 1.35rem;
+}
+
+.modal-icon-wrap.icon-gold {
+  background-color: rgba(197, 155, 39, 0.15);
+  color: var(--accent-gold);
 }
 
 .modal-title {
   font-family: var(--font-serif);
   font-size: 1.75rem;
   color: var(--primary);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.65rem;
 }
 
 .modal-text {
@@ -1452,10 +1720,6 @@ button, input, select, textarea {
   font-weight: 600;
 }
 
-.text-gold {
-  color: var(--accent-gold) !important;
-}
-
 .modal-instructions {
   font-size: 0.85rem;
   color: var(--text-muted);
@@ -1477,6 +1741,14 @@ button, input, select, textarea {
   justify-content: center;
 }
 
+.partner-form {
+  text-align: left;
+}
+
+.partner-form .input-field {
+  margin-bottom: 1rem;
+}
+
 /* ==========================================================================
    Responsive Media Queries
    ========================================================================== */
@@ -1484,8 +1756,8 @@ button, input, select, textarea {
   .hero-title {
     font-size: 3.2rem;
   }
-  
-  .division-cards-grid {
+
+  .schools-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1496,6 +1768,11 @@ button, input, select, textarea {
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 3rem;
+  }
+
+  .for-schools-box {
+    grid-template-columns: 1fr;
+    padding: 3rem 2rem;
   }
 }
 
@@ -1533,11 +1810,17 @@ button, input, select, textarea {
   }
 
   .hero-title {
-    font-size: 2.35rem;
+    font-size: 2.4rem;
   }
 
   .hero-description {
     font-size: 1.05rem;
+  }
+
+  .hero-search-box {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.75rem;
   }
 
   .stats-ribbon {
@@ -1550,23 +1833,12 @@ button, input, select, textarea {
     gap: 1.5rem;
   }
 
-  .about-grid {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  .division-cards-grid {
+  .schools-grid {
     grid-template-columns: 1fr;
   }
 
   .steps-timeline {
     grid-template-columns: 1fr;
-  }
-
-  .tuition-box {
-    grid-template-columns: 1fr;
-    padding: 2.5rem 1.75rem;
-    gap: 2rem;
   }
 
   .styled-form {
@@ -1578,9 +1850,27 @@ button, input, select, textarea {
     gap: 1rem;
   }
 
-  .visit-content {
+  .tracker-input-group {
     flex-direction: column;
-    text-align: center;
+    align-items: stretch;
+  }
+
+  .progress-stepper {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    text-align: left;
+  }
+
+  .stepper-step {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-align: left;
+  }
+
+  .stepper-step .step-icon {
+    margin: 0;
+    flex-shrink: 0;
   }
 
   .footer-grid {
