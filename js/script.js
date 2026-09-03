@@ -1,8 +1,8 @@
 /**
- * EduSuite SMS - School Management Operating System
- * Full unified engine: Multi-Tenant SIS, Document Verification Vault, Attendance,
- * Gradebook, Official Report Card Generator, Communications, Tuition Billing,
- * SaaS Pricing Engine, and CSV Data Exports.
+ * EduSuite SMS - 3D Cloud School Management Operating System
+ * Full unified engine: 3D Mouse Parallax & Card Tilt Physics, Floating Navigation,
+ * Multi-Tenant SIS, Document Vault, Attendance, Gradebook, Official Report Card Generator,
+ * Communications, Tuition Billing, SaaS Pricing Engine, and CSV Data Exports.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -10,6 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initPricingToggle();
   initSchoolAuthGateway();
   initFaqAccordion();
+
+  // 3D Visual Physics & Micro-Interactions
+  init3dHeroCockpit();
+  initCard3dTilt();
 
   // Initialize SMS Data Store & Modules
   initSmsDatabase();
@@ -21,21 +25,88 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================================================
+   INTERACTIVE 3D HERO COCKPIT MOUSE PARALLAX
+   ========================================================================== */
+function init3dHeroCockpit() {
+  const stage = document.getElementById('hero3dStage');
+  const scene = document.getElementById('cockpitScene');
+  const card1 = document.getElementById('floatCard1');
+  const card2 = document.getElementById('floatCard2');
+  const card3 = document.getElementById('floatCard3');
+
+  if (!stage || !scene) return;
+
+  let mouseX = 0, mouseY = 0;
+  let currentX = -8, currentY = 6;
+
+  window.addEventListener('mousemove', (e) => {
+    const rect = stage.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    const deltaX = (e.clientX - centerX) / (window.innerWidth / 2);
+    const deltaY = (e.clientY - centerY) / (window.innerHeight / 2);
+
+    mouseX = deltaX * 18; // Max 18 deg Y rotation
+    mouseY = -deltaY * 14; // Max 14 deg X rotation
+  });
+
+  const animateCockpit = () => {
+    currentX += (mouseX - currentX) * 0.08;
+    currentY += (mouseY - currentY) * 0.08;
+
+    scene.style.transform = `rotateY(${currentX}deg) rotateX(${currentY}deg)`;
+
+    if (card1) card1.style.transform = `translateZ(55px) translateY(${-currentY * 0.8}px) translateX(${currentX * 0.5}px)`;
+    if (card2) card2.style.transform = `translateZ(85px) translateY(${currentY * 0.9}px) translateX(${-currentX * 0.6}px)`;
+    if (card3) card3.style.transform = `translateZ(110px) translateY(${-currentY * 1.1}px) translateX(${currentX * 0.8}px)`;
+
+    requestAnimationFrame(animateCockpit);
+  };
+
+  animateCockpit();
+}
+
+/* ==========================================================================
+   3D CARD TILT & SPECULAR GLARE PHYSICS
+   ========================================================================== */
+function initCard3dTilt() {
+  const tiltCards = document.querySelectorAll('[data-tilt]');
+
+  tiltCards.forEach((card) => {
+    const glare = card.querySelector('.card-glare');
+
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      const rotateX = ((y - centerY) / centerY) * -10;
+      const rotateY = ((x - centerX) / centerX) * 10;
+
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+
+      if (glare) {
+        glare.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255, 255, 255, 0.25) 0%, transparent 60%)`;
+      }
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+    });
+  });
+}
+
+/* ==========================================================================
    PUBLIC SAAS NAVBAR & INTERACTIVE PRICING
    ========================================================================== */
 function initPublicNav() {
-  const navbar = document.getElementById('navbar');
   const mobileToggle = document.getElementById('mobileToggle');
   const navMenu = document.getElementById('navMenu');
   const navLinks = document.querySelectorAll('.nav-link');
-
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 40) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-  });
 
   if (mobileToggle && navMenu) {
     mobileToggle.addEventListener('click', (e) => {
@@ -52,7 +123,7 @@ function initPublicNav() {
     });
 
     document.addEventListener('click', (e) => {
-      if (!navbar.contains(e.target)) {
+      if (!navMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
         navMenu.classList.remove('active');
         mobileToggle.setAttribute('aria-expanded', 'false');
       }
@@ -93,7 +164,6 @@ function initPricingToggle() {
 
   toggle.addEventListener('change', updatePricing);
 
-  // Plan select buttons open registration modal
   document.querySelectorAll('.btn-plan-select').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       const plan = e.currentTarget.getAttribute('data-plan');
@@ -291,7 +361,6 @@ function initSchoolAuthGateway() {
     });
   });
 
-  // Sign In Form Submission
   if (formSignIn) {
     formSignIn.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -303,7 +372,6 @@ function initSchoolAuthGateway() {
     });
   }
 
-  // Register New School Submission
   if (formRegister) {
     formRegister.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -634,7 +702,6 @@ function initSmsConsole() {
     });
   }
 
-  // Quick enroll modal
   const openAddStudent = () => {
     if (addStudentModal) addStudentModal.classList.add('active');
   };
@@ -684,7 +751,6 @@ function initSmsConsole() {
     });
   }
 
-  // Attendance Module
   const btnSaveAttendance = document.getElementById('btnSaveAttendance');
   if (btnSaveAttendance) {
     btnSaveAttendance.addEventListener('click', () => {
@@ -693,7 +759,6 @@ function initSmsConsole() {
     });
   }
 
-  // Gradebook Module
   const btnSaveGradebook = document.getElementById('btnSaveGradebook');
   if (btnSaveGradebook) {
     btnSaveGradebook.addEventListener('click', () => {
@@ -701,7 +766,6 @@ function initSmsConsole() {
     });
   }
 
-  // Subscription upgrade button
   const btnUpgradePlanModal = document.getElementById('btnUpgradePlanModal');
   if (btnUpgradePlanModal) {
     btnUpgradePlanModal.addEventListener('click', () => {
@@ -811,7 +875,6 @@ function renderStudentsTable() {
     tbody.appendChild(tr);
   });
 
-  // Attach Vault inspection
   document.querySelectorAll('.view-docs-btn').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       const idx = e.currentTarget.getAttribute('data-idx');
@@ -819,7 +882,6 @@ function renderStudentsTable() {
     });
   });
 
-  // Attach Report Card generation
   document.querySelectorAll('.generate-single-rc-btn').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       const idx = e.currentTarget.getAttribute('data-idx');
@@ -1071,7 +1133,6 @@ function initCommunicationsCenter() {
 
       const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-      // Append Outgoing
       const outBubble = document.createElement('div');
       outBubble.className = 'chat-bubble outgoing';
       outBubble.innerHTML = `
@@ -1082,7 +1143,6 @@ function initCommunicationsCenter() {
       chatInputText.value = '';
       chatMessagesBox.scrollTop = chatMessagesBox.scrollHeight;
 
-      // Simulated Parent Auto-Reply after 1.2s
       setTimeout(() => {
         const inBubble = document.createElement('div');
         inBubble.className = 'chat-bubble incoming';
@@ -1152,7 +1212,6 @@ function openReportCardForStudent(idx) {
 
 /* ==========================================================================
    UPGRADE 4: CSV DATA EXPORT ENGINE
-   Generates and downloads clean .csv spreadsheets directly in the browser
    ========================================================================== */
 function initCsvExportEngine() {
   const toggleBtn = document.getElementById('btnExportMenuToggle');

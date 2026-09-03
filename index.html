@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EduSuite SMS | Next-Gen Cloud School Management System &amp; SIS</title>
-  <meta name="description" content="The unified all-in-one School Management System (SMS/SIS). Streamline student records, digital document verification, daily attendance, gradebooks, tuition billing, and parent messaging in one cloud platform." />
+  <title>EduSuite SMS | Next-Gen 3D Cloud School Management System &amp; SIS</title>
+  <meta name="description" content="The unified 3D-powered School Management Operating System (SMS/SIS). Streamline student records, digital document verification, daily attendance, gradebooks, tuition billing, and parent messaging." />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -21,214 +21,309 @@
 
   <!-- ==========================================================================
        B2B SAAS PRODUCT LANDING PAGE
-       Showcases the complete School Management Platform to institutions & educators
        ========================================================================== -->
   <div id="publicPortal">
-    <!-- Top Announcement Bar -->
-    <aside class="top-bar">
-      <div class="container top-bar-content">
-        <div class="top-bar-left">
-          <span><i class="fa-solid fa-cloud-bolt"></i> <strong>EduSuite SMS v3.5 Live</strong> &bull; Cloud ERP &amp; Student Information System</span>
-          <span class="divider">|</span>
-          <span><i class="fa-solid fa-shield-halved"></i> FERPA, COPPA &amp; GDPR Certified</span>
+    
+    <!-- Floating 3D Glassmorphic Navigation -->
+    <div class="nav-floating-wrapper">
+      <nav class="floating-navbar" id="navbar">
+        <div class="nav-left">
+          <a href="#hero" class="brand-logo" aria-label="EduSuite SMS Homepage">
+            <div class="crest-icon-3d">
+              <i class="fa-solid fa-landmark"></i>
+              <span class="crest-shine"></span>
+            </div>
+            <div class="brand-text">
+              <span class="brand-title">EDUSUITE<span class="text-gold">SMS</span></span>
+              <span class="brand-subtitle"><span class="badge-dot-pulse"></span> v3.5 CLOUD ERP</span>
+            </div>
+          </a>
         </div>
-        <div class="top-bar-right">
-          <button type="button" class="top-sms-btn" id="launchSmsTopBtn">
-            <i class="fa-solid fa-gauge-high"></i> Launch Interactive SMS Console
-            <span class="live-dot"></span>
-          </button>
-          <span class="divider">|</span>
-          <a href="#" id="openSchoolAuthModalRegister"><i class="fa-solid fa-building-columns"></i> Register Institution</a>
-        </div>
-      </div>
-    </aside>
 
-    <!-- Navigation Bar -->
-    <nav class="navbar" id="navbar">
-      <div class="container nav-container">
-        <a href="#hero" class="brand-logo" aria-label="EduSuite SMS Homepage">
-          <div class="crest-icon">
-            <i class="fa-solid fa-landmark"></i>
-          </div>
-          <div class="brand-text">
-            <span class="brand-title">EDUSUITE<span class="text-gold">SMS</span></span>
-            <span class="brand-subtitle">SCHOOL MANAGEMENT OPERATING SYSTEM</span>
-          </div>
-        </a>
-
-        <!-- Desktop Nav Menu -->
+        <!-- Desktop Nav Links -->
         <ul class="nav-menu" id="navMenu">
-          <li><a href="#modules" class="nav-link">Core Modules</a></li>
-          <li><a href="#features" class="nav-link">Platform Features</a></li>
-          <li><a href="#pricing" class="nav-link">SaaS Pricing</a></li>
+          <li><a href="#modules" class="nav-link">Modules</a></li>
+          <li><a href="#features" class="nav-link">Features</a></li>
+          <li><a href="#pricing" class="nav-link">Pricing</a></li>
           <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
           <li><a href="#faq" class="nav-link">FAQ</a></li>
-          <li>
-            <button type="button" class="nav-sms-badge-btn" id="launchSmsNavBtn">
-              <i class="fa-solid fa-right-to-bracket"></i> School Sign In
-            </button>
-          </li>
-          <li>
-            <button type="button" class="nav-cta-btn" id="navBtnGetStarted">
-              <i class="fa-solid fa-rocket"></i> Register School
-            </button>
-          </li>
         </ul>
 
-        <!-- Mobile Toggle -->
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-        </button>
-      </div>
-    </nav>
+        <!-- Nav Right CTAs -->
+        <div class="nav-right">
+          <button type="button" class="nav-sms-badge-btn" id="launchSmsNavBtn">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In
+          </button>
+          <button type="button" class="btn btn-gold btn-sm nav-glow-cta" id="navBtnGetStarted">
+            <i class="fa-solid fa-rocket"></i> Register School
+          </button>
+          
+          <!-- Mobile Toggle -->
+          <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </button>
+        </div>
+      </nav>
+    </div>
 
-    <!-- Hero Section -->
+    <!-- Hero Section with Interactive 3D Cockpit -->
     <header class="hero" id="hero">
-      <div class="hero-overlay"></div>
-      <div class="container hero-container">
-        <div class="hero-content">
-          <div class="hero-badge">
-            <i class="fa-solid fa-sparkles"></i> Cloud School ERP &bull; Multi-Tenant Academic Operating System
+      <!-- 3D Background Glowing Orbs -->
+      <div class="ambient-orb orb-primary"></div>
+      <div class="ambient-orb orb-gold"></div>
+      <div class="ambient-orb orb-blue"></div>
+      <div class="hero-grid-pattern"></div>
+
+      <div class="container hero-container-3d">
+        <!-- Hero Left: Typography & CTAs -->
+        <div class="hero-text-column">
+          <div class="hero-badge-glass">
+            <i class="fa-solid fa-sparkles text-gold"></i>
+            <span>Next-Gen Cloud School Management Operating System</span>
           </div>
-          <h1 class="hero-title">
+
+          <h1 class="hero-title-3d">
             The Operating System for <br>
-            <span class="hero-gold-text">Modern Schools &amp; Academies.</span>
+            <span class="hero-gold-gradient">Modern Academies.</span>
           </h1>
-          <p class="hero-description">
-            Unify your entire academic institution in one secure cloud workspace. From student information and digital document verification to real-time classroom attendance, digital gradebooks, official report cards, tuition billing, and parent messaging.
+
+          <p class="hero-description-3d">
+            Elevate your institution with an integrated cloud platform. Real-time Student Information (SIS), digital compliance document vaults, daily classroom attendance, weighted gradebooks, seal-stamped report cards, and instant tuition fee invoicing.
           </p>
 
-          <div class="hero-actions">
-            <button type="button" class="btn btn-gold btn-lg" id="launchSmsHeroBtn">
+          <div class="hero-actions-3d">
+            <button type="button" class="btn btn-gold btn-lg btn-3d-shadow" id="launchSmsHeroBtn">
               <i class="fa-solid fa-gauge-high"></i> Launch Interactive SMS Console
             </button>
-            <button type="button" class="btn btn-secondary btn-lg" id="heroBtnRegister">
-              <i class="fa-solid fa-building-columns"></i> Register Your Institution
+            <button type="button" class="btn btn-secondary btn-lg btn-glass-hover" id="heroBtnRegister">
+              <i class="fa-solid fa-building-columns"></i> Register Institution
             </button>
             <a href="#pricing" class="btn btn-outline-white btn-lg">
-              <i class="fa-solid fa-tags"></i> View SaaS Pricing
+              <i class="fa-solid fa-tags"></i> View Pricing
             </a>
           </div>
-        </div>
-      </div>
 
-      <!-- SaaS Performance Ribbon -->
-      <div class="stats-ribbon">
-        <div class="container stats-grid">
-          <div class="stat-card">
-            <span class="stat-number">520+</span>
-            <span class="stat-label">Active Partner Schools</span>
+          <!-- Quick Trust Metrics -->
+          <div class="hero-trust-row">
+            <div class="trust-item">
+              <strong>520+</strong>
+              <span>Accredited Schools</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <strong>150K+</strong>
+              <span>Students in SIS</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <strong>99.8%</strong>
+              <span>Attendance Accuracy</span>
+            </div>
           </div>
-          <div class="stat-card">
-            <span class="stat-number">150,000+</span>
-            <span class="stat-label">Students Managed in SIS</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number">99.8%</span>
-            <span class="stat-label">Attendance Record Accuracy</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number">$45M+</span>
-            <span class="stat-label">Tuition Invoiced &amp; Collected</span>
+        </div>
+
+        <!-- Hero Right: Interactive 3D Floating Cockpit -->
+        <div class="hero-3d-stage" id="hero3dStage">
+          <div class="cockpit-3d-scene" id="cockpitScene">
+            
+            <!-- Main 3D Cockpit Window -->
+            <div class="cockpit-main-window">
+              <div class="cockpit-header-bar">
+                <div class="window-dots">
+                  <span class="dot red"></span>
+                  <span class="dot yellow"></span>
+                  <span class="dot green"></span>
+                </div>
+                <div class="window-title-pill">
+                  <i class="fa-solid fa-landmark text-gold"></i> Walker Academy &bull; Executive Cockpit
+                </div>
+                <div class="window-status-pill">
+                  <span class="live-dot"></span> LIVE
+                </div>
+              </div>
+
+              <div class="cockpit-body">
+                <!-- Mini Metric Row -->
+                <div class="cockpit-metrics">
+                  <div class="cockpit-stat-box">
+                    <span>Enrolled</span>
+                    <h4>842</h4>
+                  </div>
+                  <div class="cockpit-stat-box">
+                    <span>Today's Att.</span>
+                    <h4 class="text-success">96.8%</h4>
+                  </div>
+                  <div class="cockpit-stat-box">
+                    <span>Collected</span>
+                    <h4 class="text-gold">$1.48M</h4>
+                  </div>
+                </div>
+
+                <!-- Live Mini Roster -->
+                <div class="cockpit-mini-roster">
+                  <div class="mini-roster-row">
+                    <div class="mini-avatar">AH</div>
+                    <div class="mini-info">
+                      <strong>Alexander Hamilton</strong>
+                      <span>Grade 9 &bull; Section A</span>
+                    </div>
+                    <span class="badge-status-pill success"><i class="fa-solid fa-check"></i> Present</span>
+                  </div>
+                  <div class="mini-roster-row">
+                    <div class="mini-avatar">SC</div>
+                    <div class="mini-info">
+                      <strong>Sophia Chen</strong>
+                      <span>Grade 6 &bull; Section A</span>
+                    </div>
+                    <span class="badge-status-pill success"><i class="fa-solid fa-check"></i> Present</span>
+                  </div>
+                  <div class="mini-roster-row">
+                    <div class="mini-avatar">LO</div>
+                    <div class="mini-info">
+                      <strong>Liam O'Connor</strong>
+                      <span>Grade 11 &bull; Section A</span>
+                    </div>
+                    <span class="badge-status-pill blue"><i class="fa-solid fa-clock"></i> Excused</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Layer 1: Floating 3D Widget - Report Card Seal (translateZ: 50px) -->
+            <div class="card-float-3d card-layer-1" id="floatCard1">
+              <div class="float-icon-gold"><i class="fa-solid fa-stamp"></i></div>
+              <div class="float-text">
+                <span class="float-sub">Official Report Card</span>
+                <strong>High Honors &bull; 3.88 GPA</strong>
+              </div>
+              <span class="seal-pill">SEALED</span>
+            </div>
+
+            <!-- Layer 2: Floating 3D Widget - Document Vault Compliance (translateZ: 85px) -->
+            <div class="card-float-3d card-layer-2" id="floatCard2">
+              <div class="float-icon-green"><i class="fa-solid fa-file-shield"></i></div>
+              <div class="float-text">
+                <span class="float-sub">Document Vault</span>
+                <strong>4/4 Verified &bull; FERPA</strong>
+              </div>
+              <span class="badge-status-pill success"><i class="fa-solid fa-check"></i> Valid</span>
+            </div>
+
+            <!-- Layer 3: Floating 3D Widget - Real-Time Tuition Payment (translateZ: 110px) -->
+            <div class="card-float-3d card-layer-3" id="floatCard3">
+              <div class="float-icon-purple"><i class="fa-solid fa-receipt"></i></div>
+              <div class="float-text">
+                <span class="float-sub">Term 1 Tuition</span>
+                <strong>$4,500.00 Received</strong>
+              </div>
+              <span class="badge-status-pill success"><i class="fa-solid fa-receipt"></i> Receipt</span>
+            </div>
+
           </div>
         </div>
       </div>
     </header>
 
-    <!-- Core Modules Section -->
+    <!-- Core Modules Section with 3D Card Hover -->
     <section class="section modules-section" id="modules">
       <div class="container">
         <div class="section-header text-center">
           <span class="section-tag">COMPREHENSIVE ERP CAPABILITIES</span>
-          <h2 class="section-title">Everything Your Institution Needs</h2>
-          <p class="section-subtitle">Replace fragmented spreadsheets, paper files, and disconnected tools with a unified academic operating system.</p>
+          <h2 class="section-title">Engineered for Academic Excellence</h2>
+          <p class="section-subtitle">Replace disconnected software and paper records with a unified 3D-accelerated cloud operating system.</p>
         </div>
 
-        <div class="modules-grid">
-          <div class="module-card">
-            <div class="module-icon"><i class="fa-solid fa-users-gear"></i></div>
-            <h3>Student Information System (SIS)</h3>
-            <p>Centralized student profiles, enrollment records, family contacts, guardian phone numbers, and historical academic transcripts.</p>
+        <div class="modules-grid-3d">
+          <div class="module-card-3d" data-tilt>
+            <div class="card-glare"></div>
+            <div class="module-icon-3d"><i class="fa-solid fa-users-gear"></i></div>
+            <h3>Student Information (SIS)</h3>
+            <p>Centralized student biographical archives, enrollment timelines, multi-grade rosters, and guardian contact networks.</p>
             <ul class="module-bullets">
-              <li><i class="fa-solid fa-check"></i> Complete student biographical directory</li>
-              <li><i class="fa-solid fa-check"></i> Multi-grade level and section allocation</li>
+              <li><i class="fa-solid fa-circle-check text-gold"></i> Dynamic grade &amp; section assignment</li>
+              <li><i class="fa-solid fa-circle-check text-gold"></i> Complete historical academic records</li>
             </ul>
           </div>
 
-          <div class="module-card">
-            <div class="module-icon"><i class="fa-solid fa-file-shield"></i></div>
+          <div class="module-card-3d" data-tilt>
+            <div class="card-glare"></div>
+            <div class="module-icon-3d"><i class="fa-solid fa-file-shield"></i></div>
             <h3>Document Verification Vault</h3>
-            <p>Digital repository for student academic transcripts, birth certificates, immunization medical records, and recommendation letters with 1-click administrative verification.</p>
+            <p>Cryptographic repository for academic transcripts, birth certificates, immunization clearances, and guardian IDs with 1-click verification.</p>
             <ul class="module-bullets">
-              <li><i class="fa-solid fa-check"></i> Digital document status tracking</li>
-              <li><i class="fa-solid fa-check"></i> Instant compliance verification badges</li>
+              <li><i class="fa-solid fa-circle-check text-gold"></i> Digital document verification workflow</li>
+              <li><i class="fa-solid fa-circle-check text-gold"></i> Instant state compliance auditing</li>
             </ul>
           </div>
 
-          <div class="module-card">
-            <div class="module-icon"><i class="fa-solid fa-clipboard-user"></i></div>
+          <div class="module-card-3d" data-tilt>
+            <div class="card-glare"></div>
+            <div class="module-icon-3d"><i class="fa-solid fa-clipboard-user"></i></div>
             <h3>Daily Classroom Attendance</h3>
-            <p>Fast 3-way attendance taker for faculty. Mark students as Present, Absent, or Excused with automatic campus attendance calculation and guardian alert readiness.</p>
+            <p>Ultra-fast 3-way attendance tracker. Record Present, Absent, and Excused with automated attendance percentage computation.</p>
             <ul class="module-bullets">
-              <li><i class="fa-solid fa-check"></i> Real-time daily classroom rosters</li>
-              <li><i class="fa-solid fa-check"></i> 1-click daily attendance CSV export</li>
+              <li><i class="fa-solid fa-circle-check text-gold"></i> Real-time classroom roster taking</li>
+              <li><i class="fa-solid fa-circle-check text-gold"></i> 1-click daily attendance CSV export</li>
             </ul>
           </div>
 
-          <div class="module-card">
-            <div class="module-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="module-card-3d" data-tilt>
+            <div class="card-glare"></div>
+            <div class="module-icon-3d"><i class="fa-solid fa-graduation-cap"></i></div>
             <h3>Gradebook &amp; Report Cards</h3>
-            <p>Automated coursework and exam grade weighting, GPA computation, and one-click generation of official seal-stamped academic report cards ready for printing.</p>
+            <p>Automated coursework and exam weightings, GPA calculation, and 1-click generation of official seal-stamped academic transcripts.</p>
             <ul class="module-bullets">
-              <li><i class="fa-solid fa-check"></i> Dynamic GPA &amp; letter grade calculation</li>
-              <li><i class="fa-solid fa-check"></i> Printable official seal-stamped transcript</li>
+              <li><i class="fa-solid fa-circle-check text-gold"></i> Automated GPA &amp; letter grades</li>
+              <li><i class="fa-solid fa-circle-check text-gold"></i> Print-ready official report card with crest</li>
             </ul>
           </div>
 
-          <div class="module-card">
-            <div class="module-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+          <div class="module-card-3d" data-tilt>
+            <div class="card-glare"></div>
+            <div class="module-icon-3d"><i class="fa-solid fa-file-invoice-dollar"></i></div>
             <h3>Tuition &amp; Fee Billing</h3>
-            <p>Student billing ledger with invoice creation, term fee tracking, status badges (Paid, Pending, Overdue), and digital receipt issuance.</p>
+            <p>Comprehensive billing ledger with invoice creation, term tuition schedules, payment status badges, and digital receipt issuance.</p>
             <ul class="module-bullets">
-              <li><i class="fa-solid fa-check"></i> Comprehensive fee schedule ledger</li>
-              <li><i class="fa-solid fa-check"></i> Instant financial CSV data exports</li>
+              <li><i class="fa-solid fa-circle-check text-gold"></i> Live collection rate tracking</li>
+              <li><i class="fa-solid fa-circle-check text-gold"></i> Downloadable financial CSV spreadsheets</li>
             </ul>
           </div>
 
-          <div class="module-card">
-            <div class="module-icon"><i class="fa-solid fa-comments"></i></div>
+          <div class="module-card-3d" data-tilt>
+            <div class="card-glare"></div>
+            <div class="module-icon-3d"><i class="fa-solid fa-comments"></i></div>
             <h3>Communications &amp; Messaging</h3>
-            <p>Campus-wide announcement broadcasts, direct faculty-to-parent messaging, emergency alerts, and automated notifications.</p>
+            <p>Campus-wide bulletin broadcasts, direct teacher-to-parent messaging, emergency broadcast alerts, and automated notifications.</p>
             <ul class="module-bullets">
-              <li><i class="fa-solid fa-check"></i> School-wide bulletin board broadcasts</li>
-              <li><i class="fa-solid fa-check"></i> Direct parent &amp; teacher messaging</li>
+              <li><i class="fa-solid fa-circle-check text-gold"></i> Audience-targeted announcement alerts</li>
+              <li><i class="fa-solid fa-circle-check text-gold"></i> Real-time parent direct messenger</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Platform Features Highlight Section -->
+    <!-- Platform Features Banner Section -->
     <section class="section features-section" id="features">
       <div class="container">
-        <div class="for-schools-box">
-          <div class="for-schools-content">
+        <div class="features-box-3d" data-tilt>
+          <div class="features-content">
             <span class="section-tag-light">ENTERPRISE CLOUD ARCHITECTURE</span>
-            <h2 class="for-schools-title">Built for Principals, Faculty, and Parents</h2>
-            <p class="for-schools-desc">
-              EduSuite SMS is engineered specifically for independent day academies, boarding schools, and K–12 networks requiring multi-role permissions, ironclad privacy standards, and effortless workflows.
+            <h2 class="features-title">Built for Principals, Faculty, and Families</h2>
+            <p class="features-desc">
+              EduSuite SMS is engineered specifically for independent preparatory academies, boarding schools, and K–12 networks requiring multi-role permissions and ironclad compliance.
             </p>
-            <div class="for-schools-features">
-              <div class="school-feat"><i class="fa-solid fa-shield-halved"></i> Dedicated multi-tenant institutional partitioning</div>
-              <div class="school-feat"><i class="fa-solid fa-user-lock"></i> Role-based access control (Admin, Teacher, Student/Parent)</div>
-              <div class="school-feat"><i class="fa-solid fa-file-arrow-down"></i> One-click CSV and Excel data exports for state compliance</div>
-              <div class="school-feat"><i class="fa-solid fa-print"></i> Official print-ready academic report cards with school crest</div>
-              <div class="school-feat"><i class="fa-solid fa-clock-rotate-left"></i> Real-time system audit logs for administrative oversight</div>
+            <div class="features-list-3d">
+              <div class="feat-item-3d"><i class="fa-solid fa-shield-halved text-gold"></i> Multi-tenant data partitioning per registered institution</div>
+              <div class="feat-item-3d"><i class="fa-solid fa-user-lock text-gold"></i> Role-based access control (Admin, Teacher, Student/Parent)</div>
+              <div class="feat-item-3d"><i class="fa-solid fa-file-arrow-down text-gold"></i> One-click CSV and Excel data exports for state compliance</div>
+              <div class="feat-item-3d"><i class="fa-solid fa-print text-gold"></i> Official print-ready academic report cards with school crest</div>
+              <div class="feat-item-3d"><i class="fa-solid fa-clock-rotate-left text-gold"></i> Real-time system audit logs for administrative oversight</div>
             </div>
-            <div class="for-schools-action">
-              <button type="button" class="btn btn-gold btn-lg" id="featuresBtnRegister">
+            <div class="features-action-row">
+              <button type="button" class="btn btn-gold btn-lg btn-3d-shadow" id="featuresBtnRegister">
                 <i class="fa-solid fa-building-columns"></i> Register Your Institution
               </button>
               <button type="button" class="btn btn-outline-white btn-lg" id="featuresBtnDemo">
@@ -236,7 +331,7 @@
               </button>
             </div>
           </div>
-          <div class="for-schools-card">
+          <div class="features-testimonial-card-3d">
             <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
             <blockquote class="partner-quote">
               "EduSuite SMS completely transformed how our faculty tracks attendance and generates report cards. We eliminated 15 hours of manual administrative paperwork each week."
@@ -250,7 +345,7 @@
       </div>
     </section>
 
-    <!-- SaaS Pricing Section -->
+    <!-- SaaS Pricing Section with 3D Tilt -->
     <section class="section pricing-section" id="pricing">
       <div class="container">
         <div class="section-header text-center">
@@ -272,9 +367,10 @@
         </div>
 
         <!-- Pricing Cards Grid -->
-        <div class="pricing-grid">
+        <div class="pricing-grid-3d">
           <!-- Tier 1: Starter Academy -->
-          <div class="pricing-card">
+          <div class="pricing-card-3d" data-tilt>
+            <div class="card-glare"></div>
             <div class="pricing-card-header">
               <span class="plan-tag">PILOT &amp; TRIAL</span>
               <h3 class="plan-name">Starter Academy</h3>
@@ -299,8 +395,9 @@
             </button>
           </div>
 
-          <!-- Tier 2: Growth Pro (Featured) -->
-          <div class="pricing-card featured">
+          <!-- Tier 2: Growth Pro (Featured 3D Card) -->
+          <div class="pricing-card-3d featured" data-tilt>
+            <div class="card-glare"></div>
             <div class="popular-ribbon">MOST POPULAR</div>
             <div class="pricing-card-header">
               <span class="plan-tag">ACCREDITED ACADEMIES</span>
@@ -323,13 +420,14 @@
               <li><i class="fa-solid fa-check"></i> CSV &amp; Excel Data Export Engine</li>
               <li><i class="fa-solid fa-check"></i> Priority 24/7 School Helpdesk</li>
             </ul>
-            <button type="button" class="btn btn-gold btn-block btn-plan-select" data-plan="Growth Pro">
+            <button type="button" class="btn btn-gold btn-block btn-3d-shadow btn-plan-select" data-plan="Growth Pro">
               Start 30-Day Pro Trial
             </button>
           </div>
 
           <!-- Tier 3: Enterprise Consortium -->
-          <div class="pricing-card">
+          <div class="pricing-card-3d" data-tilt>
+            <div class="card-glare"></div>
             <div class="pricing-card-header">
               <span class="plan-tag">MULTI-CAMPUS NETWORKS</span>
               <h3 class="plan-name">Enterprise Consortium</h3>
@@ -363,12 +461,12 @@
       <div class="container">
         <div class="section-header text-center">
           <span class="section-tag">TRUSTED BY LEADING EDUCATORS</span>
-          <h2 class="section-title">Loved by Administrators, Teachers &amp; Parents</h2>
+          <h2 class="section-title">Loved by Administrators &amp; Teachers</h2>
           <p class="section-subtitle">Discover how schools nationwide use EduSuite SMS to eliminate administrative friction and keep their communities aligned.</p>
         </div>
 
-        <div class="testimonials-grid">
-          <div class="testimonial-card">
+        <div class="testimonials-grid-3d">
+          <div class="testimonial-card-3d" data-tilt>
             <div class="testimonial-rating">
               <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
             </div>
@@ -384,7 +482,7 @@
             </div>
           </div>
 
-          <div class="testimonial-card">
+          <div class="testimonial-card-3d" data-tilt>
             <div class="testimonial-rating">
               <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
             </div>
@@ -400,7 +498,7 @@
             </div>
           </div>
 
-          <div class="testimonial-card">
+          <div class="testimonial-card-3d" data-tilt>
             <div class="testimonial-rating">
               <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
             </div>
@@ -481,7 +579,7 @@
             <span>EDUSUITE<span class="text-gold">SMS</span></span>
           </div>
           <p class="footer-mission">
-            The next-generation cloud school management system powering student administration, attendance, gradebooks, official report cards, and tuition billing.
+            The next-generation 3D cloud school management system powering student administration, attendance, gradebooks, official report cards, and tuition billing.
           </p>
           <div class="social-links">
             <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
@@ -516,10 +614,10 @@
         <div class="footer-col">
           <h4 class="footer-title">Security &amp; Support</h4>
           <div class="footer-contact-info">
-            <p><i class="fa-solid fa-shield-halved"></i> 256-Bit FERPA &amp; COPPA Certified</p>
-            <p><i class="fa-solid fa-headset"></i> (800) 555-EDUSMS (3387)</p>
-            <p><i class="fa-solid fa-envelope"></i> support@edusuitesms.org</p>
-            <p><i class="fa-regular fa-clock"></i> 24/7 Emergency Cloud Support</p>
+            <p><i class="fa-solid fa-shield-halved text-gold"></i> 256-Bit FERPA &amp; COPPA Certified</p>
+            <p><i class="fa-solid fa-headset text-gold"></i> (800) 555-EDUSMS (3387)</p>
+            <p><i class="fa-solid fa-envelope text-gold"></i> support@edusuitesms.org</p>
+            <p><i class="fa-regular fa-clock text-gold"></i> 24/7 Emergency Cloud Support</p>
           </div>
         </div>
       </div>
@@ -591,7 +689,7 @@
           <input type="password" id="authLoginPassword" placeholder="••••••••" required />
         </div>
         <div class="form-actions">
-          <button type="submit" class="btn btn-primary btn-block btn-lg">
+          <button type="submit" class="btn btn-primary btn-block btn-lg btn-3d-shadow">
             <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In to School Console
           </button>
         </div>
@@ -669,7 +767,7 @@
         </div>
 
         <div class="form-actions">
-          <button type="submit" class="btn btn-gold btn-block btn-lg">
+          <button type="submit" class="btn btn-gold btn-block btn-lg btn-3d-shadow">
             <i class="fa-solid fa-check-circle"></i> Complete School Registration &amp; Launch SMS
           </button>
         </div>
@@ -1209,7 +1307,7 @@
                   <label>Message Body</label>
                   <textarea id="broadcastBody" rows="3" placeholder="Write announcement details..." required></textarea>
                 </div>
-                <button type="submit" class="btn btn-primary btn-block">
+                <button type="submit" class="btn btn-primary btn-block btn-3d-shadow">
                   <i class="fa-solid fa-paper-plane"></i> Dispatch School Broadcast
                 </button>
               </form>
@@ -1269,7 +1367,7 @@
               <p class="view-desc">Monitor your active plan, student license seat allocation, and institutional billing cycle.</p>
             </div>
             <div class="view-actions">
-              <button type="button" class="btn btn-gold btn-sm" id="btnUpgradePlanModal">
+              <button type="button" class="btn btn-gold btn-sm btn-3d-shadow" id="btnUpgradePlanModal">
                 <i class="fa-solid fa-bolt"></i> Upgrade Subscription
               </button>
             </div>
@@ -1334,7 +1432,7 @@
               <p class="view-desc">Configure your school's credentials, motto, and accreditation settings.</p>
             </div>
             <div class="view-actions">
-              <button type="button" class="btn btn-primary btn-sm" id="btnSaveSchoolSettings">
+              <button type="button" class="btn btn-primary btn-sm btn-3d-shadow" id="btnSaveSchoolSettings">
                 <i class="fa-solid fa-floppy-disk"></i> Save Changes
               </button>
             </div>
@@ -1546,7 +1644,7 @@
       </div>
 
       <div class="modal-actions mt-3">
-        <button type="button" class="btn btn-primary" id="btnMarkAllDocsVerified">
+        <button type="button" class="btn btn-primary btn-3d-shadow" id="btnMarkAllDocsVerified">
           <i class="fa-solid fa-check-double"></i> Mark All as Verified
         </button>
         <button type="button" class="btn btn-secondary" id="docModalDoneBtn">Close</button>
@@ -1675,7 +1773,7 @@
       </div>
 
       <div class="modal-actions mt-3">
-        <button type="button" class="btn btn-primary" onclick="window.print()">
+        <button type="button" class="btn btn-primary btn-3d-shadow" onclick="window.print()">
           <i class="fa-solid fa-print"></i> Print Official Report Card
         </button>
         <button type="button" class="btn btn-secondary" id="reportCardCloseBtn">Done</button>
@@ -1733,7 +1831,7 @@
           </div>
         </div>
         <div class="form-actions">
-          <button type="submit" class="btn btn-primary btn-block">
+          <button type="submit" class="btn btn-primary btn-block btn-3d-shadow">
             <i class="fa-solid fa-check"></i> Complete Student Enrollment
           </button>
         </div>
