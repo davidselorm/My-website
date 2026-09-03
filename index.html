@@ -39,7 +39,7 @@
           <span class="divider">|</span>
           <a href="#track"><i class="fa-solid fa-magnifying-glass"></i> Track Status</a>
           <span class="divider">|</span>
-          <a href="#" id="openSchoolPartnerModalTop"><i class="fa-solid fa-building-columns"></i> List Your School</a>
+          <a href="#" id="openSchoolAuthModalRegister"><i class="fa-solid fa-building-columns"></i> Register Your School</a>
         </div>
       </div>
     </aside>
@@ -88,7 +88,7 @@
       <div class="container hero-container">
         <div class="hero-content">
           <div class="hero-badge">
-            <i class="fa-solid fa-layer-group"></i> Unified Admissions + Comprehensive School Management (SMS)
+            <i class="fa-solid fa-layer-group"></i> Unified Admissions + Multi-Tenant School Management (SMS)
           </div>
           <h1 class="hero-title">
             One Application. <br>
@@ -114,7 +114,7 @@
               <i class="fa-solid fa-pen-to-square"></i> Begin Universal Application
             </a>
             <button type="button" class="btn btn-gold btn-lg" id="launchSmsHeroBtn">
-              <i class="fa-solid fa-gauge-high"></i> Open School Management Console
+              <i class="fa-solid fa-gauge-high"></i> School Management Console
             </button>
             <a href="#schools" class="btn btn-secondary btn-lg">
               <i class="fa-solid fa-compass"></i> Browse Directory
@@ -197,7 +197,7 @@
         <div class="section-header text-center">
           <span class="section-tag">INSTITUTION DIRECTORY</span>
           <h2 class="section-title">Discover Accredited Partner Schools</h2>
-          <p class="section-subtitle">Find the ideal learning environment for your child across leading day, boarding, STEM, and preparatory academies.</p>
+          <p class="section-subtitle">Find the ideal learning environment for your child across leading day, boarding, STEM, and preparatory academies. Newly registered schools appear here automatically!</p>
         </div>
 
         <!-- Search & Filters -->
@@ -278,7 +278,7 @@
               <!-- Secondary schools -->
               <div class="input-field">
                 <label for="secondarySchools">Additional School Applications (Optional)</label>
-                <select id="secondarySchools" name="secondarySchools" multiple class="multi-select-box">
+                <select id="secondarySchools" name="secondarySchools" multiple class="multi-select-box" id="secondarySchoolsSelect">
                   <option value="Walker Academy">Walker Academy</option>
                   <option value="Oakridge International Preparatory">Oakridge International Preparatory</option>
                   <option value="St. Augustine Preparatory School">St. Augustine Preparatory School</option>
@@ -580,28 +580,29 @@
               AdmissionHub powers admissions and everyday operations for top schools. From managing prospective applicant pipelines to running daily classroom attendance, grading term reports, and tracking tuition billing.
             </p>
             <div class="for-schools-features">
+              <div class="school-feat"><i class="fa-solid fa-shield-halved"></i> Institutional registration &amp; dedicated multi-tenant workspace</div>
               <div class="school-feat"><i class="fa-solid fa-bolt"></i> Unified admissions queue with 1-click SIS enrollment</div>
               <div class="school-feat"><i class="fa-solid fa-calendar-check"></i> Real-time daily classroom attendance tracking</div>
               <div class="school-feat"><i class="fa-solid fa-calculator"></i> Digital Gradebook with automated GPA and report cards</div>
               <div class="school-feat"><i class="fa-solid fa-file-invoice-dollar"></i> Student tuition invoicing and payment logging</div>
             </div>
             <div class="for-schools-action">
-              <button type="button" class="btn btn-gold btn-lg" id="openSchoolPartnerModal">
-                <i class="fa-solid fa-plus-circle"></i> Register Your Institution
+              <button type="button" class="btn btn-gold btn-lg" id="openSchoolAuthRegisterHero">
+                <i class="fa-solid fa-building-columns"></i> Register Your Institution
               </button>
               <button type="button" class="btn btn-outline-white btn-lg" id="launchSmsBannerBtn">
-                <i class="fa-solid fa-laptop-code"></i> Open Live SMS Demo
+                <i class="fa-solid fa-right-to-bracket"></i> School Admin Sign In
               </button>
             </div>
           </div>
           <div class="for-schools-card">
             <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
             <blockquote class="partner-quote">
-              "Connecting our admissions funnel directly into our daily student attendance and gradebook saved our administrative office hundreds of hours every semester."
+              "Registering our academy took less than 2 minutes. We were instantly listed in the public directory and our admissions queue was live immediately."
             </blockquote>
             <div class="partner-author">
-              <strong>Marcus Vance</strong>
-              <span>Dean of Academic Operations, Oakridge Preparatory</span>
+              <strong>Dr. Eleanor Walker</strong>
+              <span>Head of School, Walker Academy</span>
             </div>
           </div>
         </div>
@@ -614,13 +615,23 @@
         <div class="section-header text-center">
           <span class="section-tag">FREQUENT QUESTIONS</span>
           <h2 class="section-title">Frequently Asked Questions</h2>
-          <p class="section-subtitle">Learn more about the universal application process, participating schools, and the School Management System.</p>
+          <p class="section-subtitle">Learn more about the universal application process, participating schools, and how schools register and use the School Management System.</p>
         </div>
 
         <div class="faq-container">
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false">
-              <span>What is the relationship between the Admissions Portal and the School Management System (SMS)?</span>
+              <span>How do schools register to use the School Management System?</span>
+              <i class="fa-solid fa-chevron-down faq-chevron"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Schools click <strong>"Register Your School"</strong> in the navigation or top bar. You complete a simple onboarding form with your school's name, grade span, and administrator contact. Your school is instantly activated with a private multi-tenant SMS dashboard, and your institution is immediately added to the public directory so families can begin applying!</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>What is the relationship between the Admissions Portal and the SMS Console?</span>
               <i class="fa-solid fa-chevron-down faq-chevron"></i>
             </button>
             <div class="faq-answer">
@@ -640,21 +651,11 @@
 
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false">
-              <span>Can parents and students view their live academic and fee status?</span>
+              <span>Can I test the platform using demo accounts?</span>
               <i class="fa-solid fa-chevron-down faq-chevron"></i>
             </button>
             <div class="faq-answer">
-              <p>Yes. Once a student is enrolled, families can access their personal portal in the SMS Console to view their digital Student ID card, current term GPA, attendance percentage, weekly class schedule, and tuition payment invoices.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>Can any school implement AdmissionHub SMS?</span>
-              <i class="fa-solid fa-chevron-down faq-chevron"></i>
-            </button>
-            <div class="faq-answer">
-              <p>Yes. Whether you are a private academy, public school, international boarding school, or charter network, schools can register their institution on the network to immediately activate their digital admissions pipeline and operational SMS dashboard.</p>
+              <p>Yes! In the School Gateway sign-in modal, we provide convenient <strong>1-Click Quick Demo Sign-Ins</strong> (such as Walker Academy Admin, Oakridge Prep Dean, or Teacher) so you can evaluate all features immediately without registering from scratch.</p>
             </div>
           </div>
         </div>
@@ -691,11 +692,11 @@
         </div>
 
         <div class="footer-col">
-          <h4 class="footer-title">School Operations</h4>
+          <h4 class="footer-title">For Institutions</h4>
           <ul class="footer-links">
-            <li><a href="#" id="footerOpenSmsAdmin">Administrator Dashboard</a></li>
-            <li><a href="#" id="footerOpenSmsTeacher">Teacher Attendance &amp; Gradebook</a></li>
-            <li><a href="#" id="footerListSchool">Register Institution</a></li>
+            <li><a href="#" id="footerRegisterSchool">Register New School</a></li>
+            <li><a href="#" id="footerOpenSmsAdmin">School Admin Sign In</a></li>
+            <li><a href="#" id="footerOpenSmsTeacher">Teacher Portal Access</a></li>
             <li><a href="#">SIS Data Integration</a></li>
           </ul>
         </div>
@@ -727,6 +728,148 @@
   </div>
 
   <!-- ==========================================================================
+       SCHOOL AUTHENTICATION & REGISTRATION GATEWAY MODAL
+       Every school registers here before accessing their private SMS workspace
+       ========================================================================== -->
+  <div class="modal-backdrop" id="schoolAuthModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-window auth-window">
+      <button class="modal-close" id="authModalCloseBtn" aria-label="Close dialog">&times;</button>
+      
+      <div class="auth-header">
+        <div class="auth-crest">
+          <i class="fa-solid fa-landmark"></i>
+        </div>
+        <h3 class="auth-title" id="authModalTitle">School Management Gateway</h3>
+        <p class="auth-subtitle">Sign in to your registered school's SMS console or register a new institution.</p>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabBtnSignIn">
+          <i class="fa-solid fa-right-to-bracket"></i> School Sign In
+        </button>
+        <button type="button" class="auth-tab" id="tabBtnRegister">
+          <i class="fa-solid fa-building-columns"></i> Register Institution
+        </button>
+      </div>
+
+      <!-- 1-Click Quick Demo Sign-Ins -->
+      <div class="demo-logins-box">
+        <span class="demo-label"><i class="fa-solid fa-bolt text-gold"></i> Or Try 1-Click Demo Access:</span>
+        <div class="demo-pills">
+          <button type="button" class="demo-pill-btn" data-demo="walker">
+            <i class="fa-solid fa-user-shield"></i> Walker Academy (Admin)
+          </button>
+          <button type="button" class="demo-pill-btn" data-demo="oakridge">
+            <i class="fa-solid fa-user-tie"></i> Oakridge Prep (Dean)
+          </button>
+          <button type="button" class="demo-pill-btn" data-demo="teacher">
+            <i class="fa-solid fa-chalkboard-user"></i> Science Faculty
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: Sign In Form -->
+      <form id="schoolSignInForm" class="auth-form active">
+        <div class="input-field">
+          <label for="authLoginEmail">Official Administrator Email <span class="required">*</span></label>
+          <input type="email" id="authLoginEmail" placeholder="admin@school.edu" required />
+        </div>
+        <div class="input-field">
+          <label for="authLoginPassword">Password <span class="required">*</span></label>
+          <input type="password" id="authLoginPassword" placeholder="••••••••" required />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-block btn-lg">
+            <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In to School Console
+          </button>
+        </div>
+        <p class="auth-footer-help">
+          Don't have an institutional account? <a href="#" id="authSwitchToRegister">Register your school now</a>.
+        </p>
+      </form>
+
+      <!-- TAB 2: Register New Institution Form -->
+      <form id="schoolRegisterForm" class="auth-form">
+        <div class="auth-step-title">
+          <span>Step 1: Institutional Identity</span>
+        </div>
+        <div class="input-field">
+          <label for="regSchoolName">Institution / Academy Name <span class="required">*</span></label>
+          <input type="text" id="regSchoolName" placeholder="e.g. St. Patrick Preparatory Academy" required />
+        </div>
+        <div class="form-row-2">
+          <div class="input-field">
+            <label for="regSchoolCategory">School Category <span class="required">*</span></label>
+            <select id="regSchoolCategory" required>
+              <option value="College Preparatory">College Preparatory</option>
+              <option value="STEM &amp; Robotics">STEM &amp; Technology</option>
+              <option value="IB World &amp; Boarding">IB World &amp; Boarding</option>
+              <option value="Visual &amp; Performing Arts">Visual &amp; Performing Arts</option>
+              <option value="Classical Day School">Classical Day School</option>
+              <option value="Montessori / Primary">Montessori / Primary</option>
+            </select>
+          </div>
+          <div class="input-field">
+            <label for="regSchoolLocation">City &amp; State <span class="required">*</span></label>
+            <input type="text" id="regSchoolLocation" placeholder="e.g. Miami, FL" required />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="input-field">
+            <label for="regSchoolGrades">Grade Span <span class="required">*</span></label>
+            <select id="regSchoolGrades" required>
+              <option value="Grades K–12">Comprehensive (Grades K–12)</option>
+              <option value="Grades 9–12">Upper School / High (Grades 9–12)</option>
+              <option value="Grades 6–8">Middle School (Grades 6–8)</option>
+              <option value="Grades K–5">Lower School / Elementary (Grades K–5)</option>
+            </select>
+          </div>
+          <div class="input-field">
+            <label for="regSchoolSize">Target Student Capacity <span class="required">*</span></label>
+            <input type="text" id="regSchoolSize" placeholder="e.g. 650 Students" required />
+          </div>
+        </div>
+
+        <div class="auth-step-title">
+          <span>Step 2: Head of School / Administrator Credentials</span>
+        </div>
+        <div class="form-row-2">
+          <div class="input-field">
+            <label for="regAdminName">Head of School / Admin Full Name <span class="required">*</span></label>
+            <input type="text" id="regAdminName" placeholder="e.g. Dr. Thomas Vance, Ph.D." required />
+          </div>
+          <div class="input-field">
+            <label for="regAdminEmail">Official Email <span class="required">*</span></label>
+            <input type="email" id="regAdminEmail" placeholder="headmaster@stpatrick.edu" required />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="input-field">
+            <label for="regAdminPhone">Contact Phone Number <span class="required">*</span></label>
+            <input type="tel" id="regAdminPhone" placeholder="(305) 555-0199" required />
+          </div>
+          <div class="input-field">
+            <label for="regAdminPassword">Create Secure Password <span class="required">*</span></label>
+            <input type="password" id="regAdminPassword" placeholder="Minimum 6 characters" required />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-gold btn-block btn-lg">
+            <i class="fa-solid fa-check-circle"></i> Complete School Registration &amp; Launch SMS
+          </button>
+        </div>
+        <p class="auth-footer-help">
+          Already registered? <a href="#" id="authSwitchToSignIn">Sign in to your account</a>.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
        SCHOOL MANAGEMENT SYSTEM (SMS) CONSOLE WORKSPACE
        Full operational dashboard for Administrators, Teachers, and Students
        ========================================================================== -->
@@ -740,16 +883,11 @@
         </div>
         <span class="sms-divider">|</span>
         
-        <!-- Active School Selector -->
-        <div class="sms-school-selector">
-          <i class="fa-solid fa-school"></i>
-          <select id="smsCurrentSchoolSelect">
-            <option value="all">All Managed Schools (Consortium)</option>
-            <option value="Walker Academy" selected>Walker Academy (Boston, MA)</option>
-            <option value="Oakridge International Preparatory">Oakridge International Preparatory</option>
-            <option value="Vanguard STEM Academy">Vanguard STEM Academy</option>
-            <option value="St. Augustine Preparatory School">St. Augustine Preparatory School</option>
-          </select>
+        <!-- Active Registered School Badge -->
+        <div class="sms-school-badge-header">
+          <i class="fa-solid fa-building-columns text-gold"></i>
+          <span id="smsCurrentSchoolName">Walker Academy (Boston, MA)</span>
+          <span class="tenant-verified-pill"><i class="fa-solid fa-circle-check"></i> Registered &amp; Verified</span>
         </div>
       </div>
 
@@ -764,9 +902,9 @@
           </select>
         </div>
 
-        <!-- Exit Console Button -->
+        <!-- Sign Out / Exit Console Button -->
         <button type="button" class="btn btn-secondary btn-sm" id="closeSmsConsoleBtn">
-          <i class="fa-solid fa-arrow-right-from-bracket"></i> Exit to Public Site
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out / Exit
         </button>
       </div>
     </header>
@@ -776,10 +914,10 @@
       <!-- Sidebar Navigation -->
       <aside class="sms-sidebar" id="smsSidebar">
         <div class="sms-user-card">
-          <div class="user-avatar" id="smsUserAvatar">AD</div>
+          <div class="user-avatar" id="smsUserAvatar">WA</div>
           <div class="user-details">
-            <strong id="smsUserName">Dr. Sarah Jenkins</strong>
-            <span id="smsUserRoleBadge" class="badge-role">Head of Administration</span>
+            <strong id="smsUserName">Dr. Eleanor Walker</strong>
+            <span id="smsUserRoleBadge" class="badge-role">Head of School</span>
           </div>
         </div>
 
@@ -815,6 +953,11 @@
             <span>Tuition &amp; Billing</span>
           </button>
 
+          <button type="button" class="sms-nav-item" data-view="settings" id="navSettingsBtn">
+            <i class="fa-solid fa-sliders"></i>
+            <span>School Profile &amp; Settings</span>
+          </button>
+
           <button type="button" class="sms-nav-item" data-view="studentPortal" id="navStudentPortalBtn">
             <i class="fa-solid fa-id-card"></i>
             <span>Student / Parent Portal</span>
@@ -824,7 +967,7 @@
         <div class="sms-sidebar-footer">
           <div class="system-status">
             <span class="status-indicator online"></span>
-            <span>SMS Database: Active &bull; v2.4</span>
+            <span id="smsTenantStatusText">Tenant: Active &bull; Multi-Tenant SIS</span>
           </div>
         </div>
       </aside>
@@ -832,12 +975,22 @@
       <!-- SMS Main Content Area -->
       <main class="sms-main-content">
         
+        <!-- Onboarding Banner for newly registered schools -->
+        <div class="onboarding-banner" id="onboardingBanner" style="display: none;">
+          <div class="onboarding-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <div class="onboarding-text">
+            <h4>Welcome to Your New School Management Console!</h4>
+            <p>Your institution has been successfully registered. You are now live in the Public Directory. Start reviewing applications, enrolling students, and marking daily attendance below.</p>
+          </div>
+          <button type="button" class="btn-close-banner" id="dismissOnboardingBtn">&times;</button>
+        </div>
+
         <!-- ================= VIEW 1: EXECUTIVE DASHBOARD ================= -->
         <section class="sms-view-panel active" id="view-dashboard">
           <div class="view-header">
             <div>
               <h2 class="view-title">Executive Operational Overview</h2>
-              <p class="view-desc">Real-time indicators across enrollment, admissions, daily attendance, and tuition revenue.</p>
+              <p class="view-desc" id="viewSchoolSubhead">Real-time indicators across enrollment, admissions, daily attendance, and tuition revenue.</p>
             </div>
             <div class="view-actions">
               <button type="button" class="btn btn-primary btn-sm" id="btnQuickEnroll">
@@ -966,7 +1119,7 @@
           <div class="view-header">
             <div>
               <h2 class="view-title">Admissions Review Queue</h2>
-              <p class="view-desc">Review public universal applications, schedule family interviews, and approve candidates for 1-click enrollment.</p>
+              <p class="view-desc">Review public universal applications designated for your school, schedule family interviews, and approve candidates for 1-click enrollment.</p>
             </div>
             <div class="view-actions">
               <span class="badge-status-pill">Automatic Sync with Public Form</span>
@@ -1232,7 +1385,78 @@
           </div>
         </section>
 
-        <!-- ================= VIEW 7: STUDENT & PARENT PORTAL ================= -->
+        <!-- ================= VIEW 7: SCHOOL SETTINGS & PROFILE ================= -->
+        <section class="sms-view-panel" id="view-settings">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title">School Profile &amp; Multi-Tenant Settings</h2>
+              <p class="view-desc">Manage your school's public directory listing, accreditation credentials, and institutional configurations.</p>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btnSaveSchoolSettings">
+                <i class="fa-solid fa-floppy-disk"></i> Save Changes
+              </button>
+            </div>
+          </div>
+
+          <div class="dash-grid-2">
+            <div class="dash-card">
+              <h3 class="dash-card-title"><i class="fa-solid fa-building-columns"></i> Institutional Profile</h3>
+              <form id="schoolSettingsForm" class="partner-form">
+                <div class="input-field">
+                  <label>Official School Name</label>
+                  <input type="text" id="settingSchoolName" value="Walker Academy" />
+                </div>
+                <div class="form-row-2">
+                  <div class="input-field">
+                    <label>Category</label>
+                    <input type="text" id="settingSchoolCategory" value="College Preparatory" />
+                  </div>
+                  <div class="input-field">
+                    <label>Location (City, State)</label>
+                    <input type="text" id="settingSchoolLocation" value="Boston, MA" />
+                  </div>
+                </div>
+                <div class="form-row-2">
+                  <div class="input-field">
+                    <label>Head of School / Admin</label>
+                    <input type="text" id="settingAdminName" value="Dr. Eleanor Walker" />
+                  </div>
+                  <div class="input-field">
+                    <label>Administrator Email</label>
+                    <input type="email" id="settingAdminEmail" value="admissions@walkeracademy.edu" />
+                  </div>
+                </div>
+                <div class="input-field">
+                  <label>Institutional Motto / Description</label>
+                  <textarea id="settingSchoolDesc" rows="3">Premier college-preparatory institution renowned for academic rigor, character development, and collegiate honors placement.</textarea>
+                </div>
+              </form>
+            </div>
+
+            <div class="dash-card">
+              <h3 class="dash-card-title"><i class="fa-solid fa-globe"></i> Public Directory Status</h3>
+              <div class="directory-status-box">
+                <div class="status-badge-row">
+                  <span class="badge-status-pill success"><i class="fa-solid fa-check"></i> Published Live in Public Directory</span>
+                </div>
+                <p class="mt-2 text-muted">Prospective parents can discover your academy and submit applications directly into your Admissions Queue.</p>
+
+                <div class="public-preview-card">
+                  <strong id="previewCardTitle">Walker Academy</strong>
+                  <span id="previewCardSub"><i class="fa-solid fa-location-dot"></i> Boston, MA &bull; Grades K–12</span>
+                  <div class="preview-actions mt-3">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnPreviewPublicDirectory">
+                      <i class="fa-solid fa-arrow-up-right-from-square"></i> View in Public Directory
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 8: STUDENT & PARENT PORTAL ================= -->
         <section class="sms-view-panel" id="view-studentPortal">
           <div class="view-header">
             <div>
@@ -1253,7 +1477,7 @@
                 <div class="id-card-header">
                   <div class="id-crest"><i class="fa-solid fa-landmark"></i></div>
                   <div>
-                    <h4>WALKER ACADEMY</h4>
+                    <h4 id="idCardSchoolName">WALKER ACADEMY</h4>
                     <span>STUDENT IDENTIFICATION CARD</span>
                   </div>
                 </div>
@@ -1382,53 +1606,7 @@
     </div>
   </div>
 
-  <!-- 2. "List Your School" Partner Registration Modal -->
-  <div class="modal-backdrop" id="schoolPartnerModal" role="dialog" aria-modal="true" aria-labelledby="partnerModalTitle">
-    <div class="modal-window">
-      <button class="modal-close" id="partnerModalCloseBtn" aria-label="Close dialog">&times;</button>
-      <div class="modal-icon-wrap icon-gold">
-        <i class="fa-solid fa-building-columns"></i>
-      </div>
-      <h3 class="modal-title" id="partnerModalTitle">Register Your School</h3>
-      <p class="modal-text">
-        Join over 500+ independent academies on AdmissionHub SMS. Activate your universal admissions funnel and deploy the complete School Management System.
-      </p>
-
-      <form id="partnerRegisterForm" class="partner-form">
-        <div class="input-field">
-          <label for="partnerSchoolName">School / Institution Name <span class="required">*</span></label>
-          <input type="text" id="partnerSchoolName" placeholder="e.g. Oakridge Preparatory Academy" required />
-        </div>
-        <div class="form-row-2">
-          <div class="input-field">
-            <label for="partnerLocation">City &amp; State <span class="required">*</span></label>
-            <input type="text" id="partnerLocation" placeholder="e.g. Austin, TX" required />
-          </div>
-          <div class="input-field">
-            <label for="partnerGrades">Grades Offered <span class="required">*</span></label>
-            <input type="text" id="partnerGrades" placeholder="e.g. K–12 or 9–12" required />
-          </div>
-        </div>
-        <div class="form-row-2">
-          <div class="input-field">
-            <label for="partnerContactName">Admissions Contact Name <span class="required">*</span></label>
-            <input type="text" id="partnerContactName" placeholder="e.g. Dr. Sarah Jenkins" required />
-          </div>
-          <div class="input-field">
-            <label for="partnerEmail">Official School Email <span class="required">*</span></label>
-            <input type="email" id="partnerEmail" placeholder="admissions@school.edu" required />
-          </div>
-        </div>
-        <div class="form-actions">
-          <button type="submit" class="btn btn-gold btn-block">
-            <i class="fa-solid fa-paper-plane"></i> Submit Partner Application
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 3. Add Student Modal (Inside SMS) -->
+  <!-- 2. Add Student Modal (Inside SMS) -->
   <div class="modal-backdrop" id="addStudentModal" role="dialog" aria-modal="true" aria-labelledby="addStudentModalTitle">
     <div class="modal-window">
       <button class="modal-close" id="addStudentCloseBtn" aria-label="Close dialog">&times;</button>

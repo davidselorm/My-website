@@ -1,9 +1,11 @@
 /**
  * AdmissionHub & School Management System (SMS)
- * Full unified engine for Universal School Admissions & Institutional Operations (SIS, Attendance, Gradebook, Billing)
+ * Full unified engine with School Registration, Authentication Gateway, Multi-Tenant SIS,
+ * Dynamic Directory Sync, Attendance, Gradebook, and Tuition Billing.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initSchoolsDataStore();
   initPublicPortal();
   initSchoolsDirectory();
   initUniversalForm();
@@ -11,15 +13,16 @@ document.addEventListener('DOMContentLoaded', () => {
   initPublicModals();
   initFaqAccordion();
 
-  // Initialize School Management System
+  // Initialize SMS and Auth
   initSmsDatabase();
+  initSchoolAuthGateway();
   initSmsConsole();
 });
 
 /* ==========================================================================
-   School Directory Dataset
+   MULTI-TENANT REGISTERED SCHOOLS & CATALOG DATASET
    ========================================================================== */
-const SCHOOLS_DATA = [
+const DEFAULT_SCHOOLS = [
   {
     id: 'walker',
     name: 'Walker Academy',
@@ -30,7 +33,9 @@ const SCHOOLS_DATA = [
     aid: '35% Receive Aid',
     desc: 'Premier college-preparatory institution renowned for academic rigor, character development, and collegiate honors placement.',
     icon: 'fa-landmark',
-    tags: ['all', 'lower', 'middle', 'upper', 'arts']
+    tags: ['all', 'lower', 'middle', 'upper', 'arts'],
+    adminName: 'Dr. Eleanor Walker',
+    adminEmail: 'admissions@walkeracademy.edu'
   },
   {
     id: 'oakridge',
@@ -42,7 +47,9 @@ const SCHOOLS_DATA = [
     aid: '40% Receive Aid',
     desc: 'Globally recognized International Baccalaureate boarding school fostering cross-cultural diplomacy and bilingual fluency.',
     icon: 'fa-globe',
-    tags: ['all', 'middle', 'upper', 'boarding']
+    tags: ['all', 'middle', 'upper', 'boarding'],
+    adminName: 'Marcus Vance',
+    adminEmail: 'dean@oakridge.edu'
   },
   {
     id: 'vanguard',
@@ -54,7 +61,9 @@ const SCHOOLS_DATA = [
     aid: '45% Receive Aid',
     desc: 'Specialized technology and laboratory incubator curriculum featuring artificial intelligence, aerospace engineering, and research capstones.',
     icon: 'fa-atom',
-    tags: ['all', 'middle', 'upper', 'stem']
+    tags: ['all', 'middle', 'upper', 'stem'],
+    adminName: 'Dr. Alan Turing-Chen',
+    adminEmail: 'director@vanguardstem.org'
   },
   {
     id: 'st-augustine',
@@ -66,7 +75,9 @@ const SCHOOLS_DATA = [
     aid: '50% Receive Aid',
     desc: 'Historic preparatory day and boarding academy with 100% university matriculation and 16 championship varsity sports programs.',
     icon: 'fa-graduation-cap',
-    tags: ['all', 'upper', 'boarding']
+    tags: ['all', 'upper', 'boarding'],
+    adminName: 'Father Michael James',
+    adminEmail: 'headmaster@staugustine.edu'
   },
   {
     id: 'beacon-hill',
@@ -78,19 +89,23 @@ const SCHOOLS_DATA = [
     aid: '30% Receive Aid',
     desc: 'Child-centered experiential academy integrating classical literature, environmental sciences, and conservatory-level music.',
     icon: 'fa-palette',
-    tags: ['all', 'lower', 'middle', 'arts']
+    tags: ['all', 'lower', 'middle', 'arts'],
+    adminName: 'Sarah Sterling',
+    adminEmail: 'principal@beaconhill.org'
   },
   {
     id: 'summit',
     name: 'Summit Classical Day School',
-    category: 'Liberal Arts & Logic',
+    category: 'Classical Day School',
     location: 'Denver, CO',
     grades: 'Grades K–12',
     size: '660 Students',
     aid: '25% Receive Aid',
     desc: 'Classical trivium approach teaching logic, rhetoric, and moral philosophy to cultivate articulate and thoughtful citizens.',
     icon: 'fa-book-open',
-    tags: ['all', 'lower', 'middle', 'upper']
+    tags: ['all', 'lower', 'middle', 'upper'],
+    adminName: 'Julian Hayes',
+    adminEmail: 'admin@summitclassical.edu'
   },
   {
     id: 'cambridge',
@@ -102,19 +117,23 @@ const SCHOOLS_DATA = [
     aid: '38% Receive Aid',
     desc: 'Rigorous preparatory environment partnered with university labs for student internships, medical sciences, and economics.',
     icon: 'fa-microscope',
-    tags: ['all', 'upper', 'stem', 'boarding']
+    tags: ['all', 'upper', 'stem', 'boarding'],
+    adminName: 'Dr. Rebecca Hastings',
+    adminEmail: 'head@cambridgecollegiate.edu'
   },
   {
     id: 'pinecrest',
     name: 'Pinecrest Early Learning & Lower School',
-    category: 'Foundations & Play',
+    category: 'Montessori / Primary',
     location: 'Atlanta, GA',
     grades: 'Grades K–5',
     size: '340 Students',
     aid: '28% Receive Aid',
     desc: 'Dedicated early childhood and primary division focusing on Singapore Math, phonetic reading mastery, and hands-on maker labs.',
     icon: 'fa-seedling',
-    tags: ['all', 'lower']
+    tags: ['all', 'lower'],
+    adminName: 'Miriam O\'Neal',
+    adminEmail: 'info@pinecrestearly.edu'
   },
   {
     id: 'pacific-arts',
@@ -126,12 +145,279 @@ const SCHOOLS_DATA = [
     aid: '42% Receive Aid',
     desc: 'Dual-curriculum arts high school combining intensive conservatory training in theater, dance, cinema, and college-prep academics.',
     icon: 'fa-masks-theater',
-    tags: ['all', 'middle', 'upper', 'arts']
+    tags: ['all', 'middle', 'upper', 'arts'],
+    adminName: 'Clara Dubois',
+    adminEmail: 'admissions@pacificarts.edu'
   }
 ];
 
+let SCHOOLS_DATA = [];
+
+function initSchoolsDataStore() {
+  try {
+    const stored = localStorage.getItem('admissionhub_schools');
+    if (stored) {
+      SCHOOLS_DATA = JSON.parse(stored);
+    } else {
+      SCHOOLS_DATA = [...DEFAULT_SCHOOLS];
+      localStorage.setItem('admissionhub_schools', JSON.stringify(SCHOOLS_DATA));
+    }
+  } catch (e) {
+    SCHOOLS_DATA = [...DEFAULT_SCHOOLS];
+  }
+}
+
+function saveSchoolsDataStore() {
+  try {
+    localStorage.setItem('admissionhub_schools', JSON.stringify(SCHOOLS_DATA));
+  } catch (e) {
+    console.warn(e);
+  }
+}
+
 /* ==========================================================================
-   PUBLIC PORTAL NAVIGATION & EXPLORER
+   SCHOOL AUTHENTICATION & MULTI-TENANT SESSION ENGINE
+   ========================================================================== */
+const SMS_AUTH = {
+  getCurrentSession() {
+    try {
+      const s = localStorage.getItem('sms_current_session');
+      return s ? JSON.parse(s) : null;
+    } catch (e) {
+      return null;
+    }
+  },
+
+  setCurrentSession(sessionObj) {
+    try {
+      localStorage.setItem('sms_current_session', JSON.stringify(sessionObj));
+    } catch (e) {
+      console.warn(e);
+    }
+  },
+
+  clearSession() {
+    try {
+      localStorage.removeItem('sms_current_session');
+    } catch (e) {
+      console.warn(e);
+    }
+  },
+
+  loginSchool(email, role = 'admin') {
+    const school = SCHOOLS_DATA.find((s) => s.adminEmail && s.adminEmail.toLowerCase() === email.toLowerCase()) || SCHOOLS_DATA[0];
+    const session = {
+      schoolId: school.id,
+      schoolName: school.name,
+      schoolLocation: school.location,
+      schoolCategory: school.category,
+      adminName: school.adminName || 'Dr. Eleanor Walker',
+      adminEmail: school.adminEmail || 'admin@school.edu',
+      role: role,
+      token: 'sms-token-' + Date.now(),
+      isNewlyRegistered: false
+    };
+    this.setCurrentSession(session);
+    return session;
+  },
+
+  registerNewSchool(formData) {
+    const newId = 'sch-' + Date.now().toString(36);
+    const newSchool = {
+      id: newId,
+      name: formData.name,
+      category: formData.category,
+      location: formData.location,
+      grades: formData.grades,
+      size: formData.size,
+      aid: '30% Receive Aid',
+      desc: `${formData.name} is a premier accredited institution in ${formData.location} offering comprehensive education for ${formData.grades}.`,
+      icon: 'fa-building-columns',
+      tags: ['all', 'lower', 'middle', 'upper'],
+      adminName: formData.adminName,
+      adminEmail: formData.adminEmail
+    };
+
+    // Prepend to catalog so it appears first in the public directory!
+    SCHOOLS_DATA.unshift(newSchool);
+    saveSchoolsDataStore();
+
+    // Create active session
+    const session = {
+      schoolId: newSchool.id,
+      schoolName: newSchool.name,
+      schoolLocation: newSchool.location,
+      schoolCategory: newSchool.category,
+      adminName: newSchool.adminName,
+      adminEmail: newSchool.adminEmail,
+      role: 'admin',
+      token: 'sms-token-' + Date.now(),
+      isNewlyRegistered: true
+    };
+    this.setCurrentSession(session);
+
+    // Refresh public directory & form dropdown
+    initSchoolsDirectory();
+    updatePublicSchoolDropdown(newSchool.name);
+
+    return session;
+  }
+};
+
+/* ==========================================================================
+   SCHOOL AUTHENTICATION GATEWAY MODAL
+   ========================================================================== */
+function initSchoolAuthGateway() {
+  const authModal = document.getElementById('schoolAuthModal');
+  const closeBtn = document.getElementById('authModalCloseBtn');
+  const tabSignIn = document.getElementById('tabBtnSignIn');
+  const tabRegister = document.getElementById('tabBtnRegister');
+  const formSignIn = document.getElementById('schoolSignInForm');
+  const formRegister = document.getElementById('schoolRegisterForm');
+  const linkToRegister = document.getElementById('authSwitchToRegister');
+  const linkToSignIn = document.getElementById('authSwitchToSignIn');
+
+  const openAuthModal = (defaultTab = 'signin') => {
+    if (authModal) {
+      authModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      if (defaultTab === 'register') {
+        activateTab('register');
+      } else {
+        activateTab('signin');
+      }
+    }
+  };
+
+  const closeAuthModal = () => {
+    if (authModal) {
+      authModal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  };
+
+  const activateTab = (tab) => {
+    if (tab === 'register') {
+      tabRegister.classList.add('active');
+      tabSignIn.classList.remove('active');
+      formRegister.classList.add('active');
+      formSignIn.classList.remove('active');
+      document.getElementById('authModalTitle').textContent = 'Register Your School';
+    } else {
+      tabSignIn.classList.add('active');
+      tabRegister.classList.remove('active');
+      formSignIn.classList.add('active');
+      formRegister.classList.remove('active');
+      document.getElementById('authModalTitle').textContent = 'School Management Gateway';
+    }
+  };
+
+  if (tabSignIn) tabSignIn.addEventListener('click', () => activateTab('signin'));
+  if (tabRegister) tabRegister.addEventListener('click', () => activateTab('register'));
+  if (linkToRegister) linkToRegister.addEventListener('click', (e) => { e.preventDefault(); activateTab('register'); });
+  if (linkToSignIn) linkToSignIn.addEventListener('click', (e) => { e.preventDefault(); activateTab('signin'); });
+  if (closeBtn) closeBtn.addEventListener('click', closeAuthModal);
+
+  // Triggers that require registration
+  const registerTriggers = [
+    document.getElementById('openSchoolAuthModalRegister'),
+    document.getElementById('openSchoolAuthRegisterHero'),
+    document.getElementById('footerRegisterSchool')
+  ];
+
+  registerTriggers.forEach((trig) => {
+    if (trig) trig.addEventListener('click', (e) => {
+      e.preventDefault();
+      openAuthModal('register');
+    });
+  });
+
+  // 1-Click Quick Demo Sign-Ins
+  document.querySelectorAll('.demo-pill-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      const demoType = e.currentTarget.getAttribute('data-demo');
+      let email = 'admissions@walkeracademy.edu';
+      let role = 'admin';
+
+      if (demoType === 'oakridge') {
+        email = 'dean@oakridge.edu';
+      } else if (demoType === 'teacher') {
+        email = 'admissions@walkeracademy.edu';
+        role = 'teacher';
+      }
+
+      SMS_AUTH.loginSchool(email, role);
+      closeAuthModal();
+      showToast(`Signed in as ${role === 'admin' ? 'Administrator' : 'Faculty'}!`, 'fa-user-check');
+      launchSmsConsoleUI();
+    });
+  });
+
+  // Sign In Form Submission
+  if (formSignIn) {
+    formSignIn.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('authLoginEmail').value.trim();
+      SMS_AUTH.loginSchool(email, 'admin');
+      closeAuthModal();
+      showToast('Signed in successfully!', 'fa-right-to-bracket');
+      launchSmsConsoleUI();
+    });
+  }
+
+  // Register New School Submission
+  if (formRegister) {
+    formRegister.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const schoolName = document.getElementById('regSchoolName').value.trim();
+      const schoolCategory = document.getElementById('regSchoolCategory').value;
+      const schoolLocation = document.getElementById('regSchoolLocation').value.trim();
+      const schoolGrades = document.getElementById('regSchoolGrades').value;
+      const schoolSize = document.getElementById('regSchoolSize').value.trim();
+      const adminName = document.getElementById('regAdminName').value.trim();
+      const adminEmail = document.getElementById('regAdminEmail').value.trim();
+
+      const session = SMS_AUTH.registerNewSchool({
+        name: schoolName,
+        category: schoolCategory,
+        location: schoolLocation,
+        grades: schoolGrades,
+        size: schoolSize,
+        adminName: adminName,
+        adminEmail: adminEmail
+      });
+
+      closeAuthModal();
+      formRegister.reset();
+
+      showToast(`Congratulations! ${schoolName} is registered and active!`, 'fa-school-flag');
+      launchSmsConsoleUI();
+    });
+  }
+
+  // Backdrop click & escape
+  if (authModal) {
+    authModal.addEventListener('click', (e) => {
+      if (e.target === authModal) closeAuthModal();
+    });
+  }
+}
+
+function updatePublicSchoolDropdown(newSchoolName) {
+  const select = document.getElementById('primarySchool');
+  if (!select) return;
+
+  const newOpt = document.createElement('option');
+  newOpt.value = newSchoolName;
+  newOpt.textContent = `${newSchoolName} (Newly Registered &bull; Verified)`;
+  newOpt.selected = true;
+
+  // Insert near top
+  select.insertBefore(newOpt, select.children[1]);
+}
+
+/* ==========================================================================
+   PUBLIC PORTAL DIRECTORY & APPLICATION
    ========================================================================== */
 function initPublicPortal() {
   const navbar = document.getElementById('navbar');
@@ -180,12 +466,14 @@ function initSchoolsDirectory() {
   const heroSearchInput = document.getElementById('heroSearchInput');
   const heroSearchBtn = document.getElementById('heroSearchBtn');
 
+  if (!grid) return;
+
   let currentCategory = 'all';
   let currentQuery = '';
 
   const renderSchools = () => {
     const filtered = SCHOOLS_DATA.filter((school) => {
-      const matchesCategory = currentCategory === 'all' || school.tags.includes(currentCategory);
+      const matchesCategory = currentCategory === 'all' || (school.tags && school.tags.includes(currentCategory));
       const query = currentQuery.toLowerCase().trim();
       const matchesQuery =
         !query ||
@@ -199,16 +487,16 @@ function initSchoolsDirectory() {
     grid.innerHTML = '';
 
     if (filtered.length === 0) {
-      noResults.style.display = 'block';
+      if (noResults) noResults.style.display = 'block';
     } else {
-      noResults.style.display = 'none';
+      if (noResults) noResults.style.display = 'none';
       filtered.forEach((school) => {
         const card = document.createElement('article');
         card.className = 'school-card';
         card.innerHTML = `
           <div class="school-card-header">
             <div class="school-icon-badge">
-              <i class="fa-solid ${school.icon}"></i>
+              <i class="fa-solid ${school.icon || 'fa-landmark'}"></i>
             </div>
             <span class="school-category-tag">${school.category}</span>
           </div>
@@ -346,9 +634,6 @@ function selectSchoolInForm(schoolName) {
   }, 1600);
 }
 
-/* ==========================================================================
-   UNIVERSAL APPLICATION FORM & PIPELINE BRIDGE
-   ========================================================================== */
 function initUniversalForm() {
   const form = document.getElementById('admissionForm');
   const schoolSelect = document.getElementById('primarySchool');
@@ -457,7 +742,6 @@ function initUniversalForm() {
         targetSchool = document.getElementById('customSchoolName').value.trim();
       }
 
-      // App record for public tracking
       const appRecord = {
         refId: referenceId,
         studentName: fullName,
@@ -473,7 +757,6 @@ function initUniversalForm() {
         status: 'Pending Review'
       };
 
-      // Save into public applications storage
       try {
         const savedApps = JSON.parse(localStorage.getItem('admissionhub_applications') || '[]');
         savedApps.unshift(appRecord);
@@ -482,10 +765,8 @@ function initUniversalForm() {
         console.warn(err);
       }
 
-      // Automatically push into SMS Admissions Review Queue!
       addApplicationToSmsQueue(appRecord);
 
-      // Populate confirmation modal
       document.getElementById('modalRefId').textContent = referenceId;
       document.getElementById('modalStudentName').textContent = fullName;
       document.getElementById('modalGrade').textContent = grade;
@@ -496,14 +777,11 @@ function initUniversalForm() {
       form.reset();
       if (customField) customField.style.display = 'none';
 
-      showToast(`Application ${referenceId} received and dispatched to School SMS queue!`, 'fa-paper-plane');
+      showToast(`Application ${referenceId} submitted to ${targetSchool}!`, 'fa-paper-plane');
     }, 1100);
   });
 }
 
-/* ==========================================================================
-   LIVE APPLICATION TRACKER
-   ========================================================================== */
 function initApplicationTracker() {
   const trackerForm = document.getElementById('trackerForm');
   const trackerInput = document.getElementById('trackerInput');
@@ -587,18 +865,11 @@ function initApplicationTracker() {
   });
 }
 
-/* ==========================================================================
-   PUBLIC MODALS & FAQ
-   ========================================================================== */
 function initPublicModals() {
   const confirmModal = document.getElementById('confirmationModal');
   const confirmClose = document.getElementById('modalCloseBtn');
   const confirmOk = document.getElementById('modalOkBtn');
   const modalOpenSmsReviewBtn = document.getElementById('modalOpenSmsReviewBtn');
-
-  const partnerModal = document.getElementById('schoolPartnerModal');
-  const partnerClose = document.getElementById('partnerModalCloseBtn');
-  const partnerForm = document.getElementById('partnerRegisterForm');
 
   const closeConfirm = () => {
     if (confirmModal) confirmModal.classList.remove('active');
@@ -611,54 +882,19 @@ function initPublicModals() {
   if (modalOpenSmsReviewBtn) {
     modalOpenSmsReviewBtn.addEventListener('click', () => {
       closeConfirm();
-      openSmsConsole('admissions');
+      gateOrLaunchSmsConsole('admissions');
     });
   }
 
-  const openPartnerModal = (e) => {
-    if (e) e.preventDefault();
-    if (partnerModal) {
-      partnerModal.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
-  };
-
-  const closePartnerModal = () => {
-    if (partnerModal) partnerModal.classList.remove('active');
-    document.body.style.overflow = '';
-  };
-
-  [document.getElementById('openSchoolPartnerModalTop'),
-   document.getElementById('openSchoolPartnerModal'),
-   document.getElementById('footerListSchool')].forEach((trigger) => {
-    if (trigger) trigger.addEventListener('click', openPartnerModal);
-  });
-
-  if (partnerClose) partnerClose.addEventListener('click', closePartnerModal);
-
-  if (partnerForm) {
-    partnerForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      showToast('School registered successfully! SMS credentials dispatched.', 'fa-school');
-      partnerForm.reset();
-      closePartnerModal();
+  if (confirmModal) {
+    confirmModal.addEventListener('click', (e) => {
+      if (e.target === confirmModal) closeConfirm();
     });
   }
-
-  [confirmModal, partnerModal].forEach((modal) => {
-    if (!modal) return;
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        modal.classList.remove('active');
-        document.body.style.overflow = '';
-      }
-    });
-  });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (confirmModal && confirmModal.classList.contains('active')) closeConfirm();
-      if (partnerModal && partnerModal.classList.contains('active')) closePartnerModal();
+    if (e.key === 'Escape' && confirmModal && confirmModal.classList.contains('active')) {
+      closeConfirm();
     }
   });
 }
@@ -704,18 +940,15 @@ function initFaqAccordion() {
 }
 
 /* ==========================================================================
-   SCHOOL MANAGEMENT SYSTEM (SMS) LOGIC & DATA STORE
+   SMS DATA STORE & INITIAL SEEDING
    ========================================================================== */
-
 let SMS_STORE = {
   students: [],
   admissions: [],
-  invoices: [],
-  attendance: {}
+  invoices: []
 };
 
 function initSmsDatabase() {
-  // Enrolled Students Seed
   const defaultStudents = [
     {
       id: 'STU-2025-0104',
@@ -785,7 +1018,6 @@ function initSmsDatabase() {
     }
   ];
 
-  // Admissions Pipeline Seed
   const defaultAdmissions = [
     {
       refId: 'ADM-2025-8491',
@@ -819,7 +1051,6 @@ function initSmsDatabase() {
     }
   ];
 
-  // Invoices Seed
   const defaultInvoices = [
     {
       id: 'INV-2025-104',
@@ -905,15 +1136,95 @@ function addApplicationToSmsQueue(appRecord) {
 /* ==========================================================================
    SMS CONSOLE WORKSPACE INTERACTIONS
    ========================================================================== */
-function initSmsConsole() {
+function gateOrLaunchSmsConsole(targetView = 'dashboard', targetRole = 'admin') {
+  const session = SMS_AUTH.getCurrentSession();
+  if (!session) {
+    const authModal = document.getElementById('schoolAuthModal');
+    if (authModal) {
+      authModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    return;
+  }
+  launchSmsConsoleUI(targetView, targetRole);
+}
+
+function launchSmsConsoleUI(targetView = 'dashboard', roleOverride = null) {
+  const session = SMS_AUTH.getCurrentSession();
   const consoleEl = document.getElementById('smsConsole');
   const publicPortal = document.getElementById('publicPortal');
+  const roleSelect = document.getElementById('smsRoleSelect');
+  const schoolNameHeader = document.getElementById('smsCurrentSchoolName');
+  const userAvatar = document.getElementById('smsUserAvatar');
+  const userName = document.getElementById('smsUserName');
+  const userRoleBadge = document.getElementById('smsUserRoleBadge');
+  const onboardingBanner = document.getElementById('onboardingBanner');
+
+  if (!consoleEl || !publicPortal) return;
+
+  publicPortal.style.display = 'none';
+  consoleEl.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+
+  const activeRole = roleOverride || (session ? session.role : 'admin');
+  if (roleSelect) roleSelect.value = activeRole;
+
+  // Multi-tenant School Identity
+  if (session) {
+    if (schoolNameHeader) {
+      schoolNameHeader.textContent = `${session.schoolName} (${session.schoolLocation || 'Accredited'})`;
+    }
+
+    // Avatar initials
+    if (userAvatar) {
+      const initials = session.schoolName.split(' ').map((n) => n[0]).slice(0, 2).join('');
+      userAvatar.textContent = initials || 'SC';
+    }
+
+    if (userName) userName.textContent = session.adminName || 'Dr. Eleanor Walker';
+    if (userRoleBadge) userRoleBadge.textContent = 'Head of School / Admin';
+
+    // Show onboarding banner if newly registered
+    if (session.isNewlyRegistered && onboardingBanner) {
+      onboardingBanner.style.display = 'flex';
+    } else if (onboardingBanner) {
+      onboardingBanner.style.display = 'none';
+    }
+
+    // Update School Settings View Fields
+    const setSchoolName = document.getElementById('settingSchoolName');
+    const setCategory = document.getElementById('settingSchoolCategory');
+    const setLocation = document.getElementById('settingSchoolLocation');
+    const setAdmin = document.getElementById('settingAdminName');
+    const setAdminEmail = document.getElementById('settingAdminEmail');
+    const previewTitle = document.getElementById('previewCardTitle');
+    const previewSub = document.getElementById('previewCardSub');
+    const idCardSchoolName = document.getElementById('idCardSchoolName');
+
+    if (setSchoolName) setSchoolName.value = session.schoolName;
+    if (setCategory) setCategory.value = session.schoolCategory || 'College Preparatory';
+    if (setLocation) setLocation.value = session.schoolLocation || 'Boston, MA';
+    if (setAdmin) setAdmin.value = session.adminName;
+    if (setAdminEmail) setAdminEmail.value = session.adminEmail;
+    if (previewTitle) previewTitle.textContent = session.schoolName;
+    if (previewSub) previewSub.innerHTML = `<i class="fa-solid fa-location-dot"></i> ${session.schoolLocation || 'Boston, MA'} &bull; Verified`;
+    if (idCardSchoolName) idCardSchoolName.textContent = session.schoolName.toUpperCase();
+  }
+
+  applyRoleView(activeRole);
+  switchSmsView(targetView);
+}
+
+function initSmsConsole() {
   const closeBtn = document.getElementById('closeSmsConsoleBtn');
   const roleSelect = document.getElementById('smsRoleSelect');
   const navItems = document.querySelectorAll('.sms-nav-item');
+  const dismissOnboardingBtn = document.getElementById('dismissOnboardingBtn');
+  const btnPreviewPublicDirectory = document.getElementById('btnPreviewPublicDirectory');
+  const btnSaveSchoolSettings = document.getElementById('btnSaveSchoolSettings');
 
-  // Triggers to open SMS
-  const openTriggers = [
+  // Launch buttons
+  [
     document.getElementById('launchSmsTopBtn'),
     document.getElementById('launchSmsNavBtn'),
     document.getElementById('launchSmsHeroBtn'),
@@ -921,9 +1232,7 @@ function initSmsConsole() {
     document.getElementById('footerOpenSmsAdmin'),
     document.getElementById('footerOpenSmsTeacher'),
     document.getElementById('footerOpenSmsStudent')
-  ];
-
-  openTriggers.forEach((trigger) => {
+  ].forEach((trigger) => {
     if (!trigger) return;
     trigger.addEventListener('click', (e) => {
       e.preventDefault();
@@ -938,20 +1247,56 @@ function initSmsConsole() {
         targetView = 'studentPortal';
       }
 
-      openSmsConsole(targetView, targetRole);
+      gateOrLaunchSmsConsole(targetView, targetRole);
     });
   });
 
   if (closeBtn) {
     closeBtn.addEventListener('click', () => {
-      consoleEl.style.display = 'none';
-      publicPortal.style.display = 'block';
+      SMS_AUTH.clearSession();
+      document.getElementById('smsConsole').style.display = 'none';
+      document.getElementById('publicPortal').style.display = 'block';
       document.body.style.overflow = '';
       window.scrollTo(0, 0);
+      showToast('Signed out of School Management Console.', 'fa-arrow-right-from-bracket');
     });
   }
 
-  // Sidebar Tab Navigation
+  if (dismissOnboardingBtn) {
+    dismissOnboardingBtn.addEventListener('click', () => {
+      document.getElementById('onboardingBanner').style.display = 'none';
+      const session = SMS_AUTH.getCurrentSession();
+      if (session) {
+        session.isNewlyRegistered = false;
+        SMS_AUTH.setCurrentSession(session);
+      }
+    });
+  }
+
+  if (btnPreviewPublicDirectory) {
+    btnPreviewPublicDirectory.addEventListener('click', () => {
+      document.getElementById('smsConsole').style.display = 'none';
+      document.getElementById('publicPortal').style.display = 'block';
+      document.body.style.overflow = '';
+      document.getElementById('schools').scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  if (btnSaveSchoolSettings) {
+    btnSaveSchoolSettings.addEventListener('click', () => {
+      const session = SMS_AUTH.getCurrentSession();
+      if (session) {
+        const newName = document.getElementById('settingSchoolName').value.trim();
+        const newLoc = document.getElementById('settingSchoolLocation').value.trim();
+        session.schoolName = newName;
+        session.schoolLocation = newLoc;
+        SMS_AUTH.setCurrentSession(session);
+        document.getElementById('smsCurrentSchoolName').textContent = `${newName} (${newLoc})`;
+        showToast('Institutional profile settings updated!', 'fa-circle-check');
+      }
+    });
+  }
+
   navItems.forEach((btn) => {
     btn.addEventListener('click', () => {
       const viewId = btn.getAttribute('data-view');
@@ -959,14 +1304,13 @@ function initSmsConsole() {
     });
   });
 
-  // Role Switcher Dropdown
   if (roleSelect) {
     roleSelect.addEventListener('change', (e) => {
       applyRoleView(e.target.value);
     });
   }
 
-  // Quick enroll button on dashboard
+  // Quick enroll modal
   const btnQuickEnroll = document.getElementById('btnQuickEnroll');
   const btnOpenAddStudentModal = document.getElementById('btnOpenAddStudentModal');
   const addStudentModal = document.getElementById('addStudentModal');
@@ -1021,7 +1365,6 @@ function initSmsConsole() {
     });
   }
 
-  // Attendance Module Controls
   const btnSaveAttendance = document.getElementById('btnSaveAttendance');
   if (btnSaveAttendance) {
     btnSaveAttendance.addEventListener('click', () => {
@@ -1030,7 +1373,6 @@ function initSmsConsole() {
     });
   }
 
-  // Gradebook Module Controls
   const btnSaveGradebook = document.getElementById('btnSaveGradebook');
   if (btnSaveGradebook) {
     btnSaveGradebook.addEventListener('click', () => {
@@ -1038,7 +1380,6 @@ function initSmsConsole() {
     });
   }
 
-  // Render initial tables
   renderAdmissionsTable();
   renderStudentsTable();
   renderAttendanceRoster();
@@ -1047,23 +1388,8 @@ function initSmsConsole() {
   updateAdmissionsBadge();
   updateKpiMetrics();
 
-  // Set today's date in attendance picker
   const attDateInput = document.getElementById('attendanceDateInput');
   if (attDateInput) attDateInput.value = new Date().toISOString().split('T')[0];
-}
-
-function openSmsConsole(targetView = 'dashboard', role = 'admin') {
-  const consoleEl = document.getElementById('smsConsole');
-  const publicPortal = document.getElementById('publicPortal');
-  const roleSelect = document.getElementById('smsRoleSelect');
-
-  publicPortal.style.display = 'none';
-  consoleEl.style.display = 'flex';
-  document.body.style.overflow = 'hidden';
-
-  if (roleSelect) roleSelect.value = role;
-  applyRoleView(role);
-  switchSmsView(targetView);
 }
 
 function applyRoleView(role) {
@@ -1071,22 +1397,26 @@ function applyRoleView(role) {
   const userName = document.getElementById('smsUserName');
   const userRoleBadge = document.getElementById('smsUserRoleBadge');
   const navAdmissionsBtn = document.getElementById('navAdmissionsBtn');
+  const navSettingsBtn = document.getElementById('navSettingsBtn');
+  const session = SMS_AUTH.getCurrentSession();
 
   if (role === 'admin') {
-    userAvatar.textContent = 'SJ';
-    userName.textContent = 'Dr. Sarah Jenkins';
-    userRoleBadge.textContent = 'Head of Administration';
+    if (userName) userName.textContent = session ? session.adminName : 'Dr. Eleanor Walker';
+    if (userRoleBadge) userRoleBadge.textContent = 'Head of School / Admin';
     if (navAdmissionsBtn) navAdmissionsBtn.style.display = 'flex';
+    if (navSettingsBtn) navSettingsBtn.style.display = 'flex';
   } else if (role === 'teacher') {
-    userAvatar.textContent = 'RD';
-    userName.textContent = 'Robert Davis, M.Ed.';
-    userRoleBadge.textContent = 'Faculty Head - Science';
+    if (userAvatar) userAvatar.textContent = 'RD';
+    if (userName) userName.textContent = 'Robert Davis, M.Ed.';
+    if (userRoleBadge) userRoleBadge.textContent = 'Faculty Head - Science';
     if (navAdmissionsBtn) navAdmissionsBtn.style.display = 'none';
+    if (navSettingsBtn) navSettingsBtn.style.display = 'none';
   } else if (role === 'student') {
-    userAvatar.textContent = 'AH';
-    userName.textContent = 'Alexander Hamilton';
-    userRoleBadge.textContent = 'Enrolled Student &bull; Grade 9';
+    if (userAvatar) userAvatar.textContent = 'AH';
+    if (userName) userName.textContent = 'Alexander Hamilton';
+    if (userRoleBadge) userRoleBadge.textContent = 'Enrolled Student &bull; Grade 9';
     if (navAdmissionsBtn) navAdmissionsBtn.style.display = 'none';
+    if (navSettingsBtn) navSettingsBtn.style.display = 'none';
     switchSmsView('studentPortal');
   }
 }
@@ -1116,14 +1446,13 @@ function updateAdmissionsBadge() {
 
 function updateKpiMetrics() {
   const totalStudents = document.getElementById('kpiTotalStudents');
-  if (totalStudents) totalStudents.textContent = SMS_STORE.students.length + 836; // base offset
+  if (totalStudents) totalStudents.textContent = SMS_STORE.students.length + 836;
   updateAdmissionsBadge();
 }
 
 /* ==========================================================================
    RENDER TABLES: ADMISSIONS, STUDENTS, ATTENDANCE, GRADEBOOK, FINANCE
    ========================================================================== */
-
 function renderAdmissionsTable() {
   const tbody = document.getElementById('admissionsTableBody');
   if (!tbody) return;
@@ -1158,7 +1487,6 @@ function renderAdmissionsTable() {
     tbody.appendChild(tr);
   });
 
-  // Attach Approve & Enroll listener
   document.querySelectorAll('.enroll-applicant-btn').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       const idx = e.currentTarget.getAttribute('data-idx');
@@ -1262,14 +1590,12 @@ function renderAttendanceRoster() {
   if (countAbsentEl) countAbsentEl.textContent = absentCount;
   if (countExcusedEl) countExcusedEl.textContent = excusedCount;
 
-  // Toggle button listeners
   tbody.querySelectorAll('.att-btn').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       const parentGroup = e.currentTarget.parentElement;
       parentGroup.querySelectorAll('.att-btn').forEach((b) => b.classList.remove('active'));
       e.currentTarget.classList.add('active');
 
-      // Re-calculate counts
       let p = 0, a = 0, ex = 0;
       tbody.querySelectorAll('.att-btn.active').forEach((b) => {
         const state = b.getAttribute('data-state');
@@ -1318,7 +1644,6 @@ function renderGradebookTable() {
     tbody.appendChild(tr);
   });
 
-  // Calculate changes on input
   tbody.querySelectorAll('.cw-input, .ex-input').forEach((input) => {
     input.addEventListener('input', (e) => {
       const tr = e.currentTarget.closest('tr');
